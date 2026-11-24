@@ -176,23 +176,36 @@ public static class SmartBreak
     // The last conjunction that can open the next cue while this one still fits a single line.
     private static int? FindConjunctionCut(IReadOnlyList<SmartBreakWord> w, int from, int n)
     {
-        int? cut = null;
+        int? withinOneLine = null;
+        int? beyondOneLine = null;
         var len = 0;
         for (var k = from; k < n; k++)
         {
             len += w[k].Word.Trim().Length + (k > from ? 1 : 0);
-            if (k + 1 >= n || len > MaxLen)
+            if (k + 1 >= n || len > MaxLen * MaxLines)
             {
                 break;
             }
 
-            if (ClauseOpeners.Contains(Bare(w[k + 1].Word)))
+            if (!ClauseOpeners.Contains(Bare(w[k + 1].Word)))
             {
-                cut = k + 1;
+                continue;
+            }
+
+            if (len <= MaxLen)
+            {
+                // First trigger: a conjunction that keeps the cue on one line.
+                withinOneLine = k + 1;
+            }
+            else
+            {
+                // Second trigger: nothing fits one line, so take the first conjunction the two-line
+                // block can reach instead of cutting by a pause inside a phrase.
+                beyondOneLine ??= k + 1;
             }
         }
 
-        return cut;
+        return withinOneLine ?? beyondOneLine;
     }
 
     private static readonly Regex NumRe = new(@"^[0-9]+([.,][0-9]+)?$", RegexOptions.Compiled);

@@ -54,6 +54,31 @@ public class SmartBreakTests
             string.Join(" ", cues[1].Lines).Trim());
     }
 
+    // Reported block 1: "… prebacujemo i u ovom" | "videću …" was cut by a pause after "ovom",
+    // inside the phrase. Two triggers in one rule: a conjunction that fits one line wins; when none
+    // does, the first conjunction the two-line block can reach is used, and the comma before it
+    // stays.
+    [Fact]
+    public void LongBlock_SplitsAtTheConjunctionWithinTwoLines()
+    {
+        var words = new List<SmartBreakWord>
+        {
+            W("E", 0.0, 0.2), W("danas", 0.2, 0.5), W("sam", 0.5, 0.6), W("napravila", 0.6, 1.0),
+            W("ovu", 1.0, 1.2), W("tradicionalnu", 1.2, 1.7), W("rozenjku", 1.7, 2.1),
+            W("sa", 2.1, 2.2), W("ovim", 2.2, 2.4), W("šećernim", 2.4, 2.7), W("prelivom", 2.7, 3.2),
+            W("i", 3.2, 3.3), W("u", 3.3, 3.4), W("ovom", 3.4, 3.6),
+            W("videću", 4.2, 4.6), W("da", 4.6, 4.7), W("vam", 4.7, 4.8), W("otkrijem", 4.8, 5.2),
+            W("sve", 5.2, 5.3), W("cake", 5.3, 5.6), W("i", 5.6, 5.7), W("sve", 5.7, 5.8),
+            W("tajne", 5.8, 6.1),
+        };
+
+        var cues = SmartBreak.Build(words, Array.Empty<(double, double)>());
+
+        Assert.True(cues.Count >= 2, "block was not split");
+        Assert.EndsWith("prelivom,", string.Join(" ", cues[0].Lines).Trim());
+        Assert.StartsWith("i u ovom", string.Join(" ", cues[1].Lines).Trim());
+    }
+
     // Same rule inside one cue: a line must not end on the interjection either.
     [Fact]
     public void LineDoesNotEndOnAnInterjection()
