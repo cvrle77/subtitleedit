@@ -10,6 +10,7 @@ using Nikse.SubtitleEdit.Features.Shared;
 using Nikse.SubtitleEdit.Features.Shared.FindText;
 using Nikse.SubtitleEdit.Features.Shared.GoToLineNumber;
 using Nikse.SubtitleEdit.Features.Shared.ShowImage;
+using Nikse.SubtitleEdit.Features.Sync.PointSync;
 using Nikse.SubtitleEdit.Features.Sync.PointSync.SetSyncPoint;
 using Nikse.SubtitleEdit.Logic;
 using Nikse.SubtitleEdit.Logic.Config;
@@ -22,7 +23,7 @@ using System.Threading.Tasks;
 
 namespace Nikse.SubtitleEdit.Features.Sync.PointSyncViaOther;
 
-public partial class PointSyncViaOtherViewModel : ObservableObject
+public partial class PointSyncViaOtherViewModel : ObservableObject, ISyncedLineMarker
 {
     [ObservableProperty] private ObservableCollection<SubtitleLineViewModel> _subtitles;
     [ObservableProperty] private SubtitleLineViewModel? _selectedSubtitle;
@@ -52,6 +53,17 @@ public partial class PointSyncViaOtherViewModel : ObservableObject
 
     public ObservableCollection<SyncPoint> SyncPoints { get; set; }
     [ObservableProperty] private SyncPoint? _selectedSyncPoint;
+
+    /// <summary>
+    /// Lines that are part of a sync point, in either grid - marked in the "#" column so it is
+    /// easy to see which lines are already synced (issue #17053).
+    /// </summary>
+    private readonly HashSet<SubtitleLineViewModel> _syncedLines = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>Raised when the set of synced lines changes, so visible cells re-mark themselves.</summary>
+    public event Action? SyncedLinesChanged;
+
+    public bool IsSynced(SubtitleLineViewModel line) => _syncedLines.Contains(line);
 
     public Window? Window { get; set; }
     public List<SubtitleLineViewModel> SyncedSubtitles { get; private set; }
@@ -90,6 +102,7 @@ public partial class PointSyncViaOtherViewModel : ObservableObject
         Subtitles = new ObservableCollection<SubtitleLineViewModel>();
         Othersubtitles = new ObservableCollection<SubtitleLineViewModel>();
         SyncPoints = new ObservableCollection<SyncPoint>();
+        SyncPoints.CollectionChanged += (_, _) => UpdateSyncedLines();
         WindowTitle = string.Empty;
         FileName = string.Empty;
         FileNameOther = string.Empty;
@@ -125,6 +138,25 @@ public partial class PointSyncViaOtherViewModel : ObservableObject
     private static void UpdateGaps(IList<SubtitleLineViewModel> lines)
     {
         SubtitleTextInfoHelper.UpdateGaps(lines);
+    }
+
+    private void UpdateSyncedLines()
+    {
+        _syncedLines.Clear();
+        foreach (var syncPoint in SyncPoints)
+        {
+            if (syncPoint.LeftIndex >= 0 && syncPoint.LeftIndex < Subtitles.Count)
+            {
+                _syncedLines.Add(Subtitles[syncPoint.LeftIndex]);
+            }
+
+            if (syncPoint.RightIndex >= 0 && syncPoint.RightIndex < Othersubtitles.Count)
+            {
+                _syncedLines.Add(Othersubtitles[syncPoint.RightIndex]);
+            }
+        }
+
+        SyncedLinesChanged?.Invoke();
     }
 
     private void Close()
@@ -338,7 +370,8 @@ public partial class PointSyncViaOtherViewModel : ObservableObject
             StartTime = TimeSpan.FromSeconds(result.SyncPosition),
         };
 
-        AddSyncPoint(new SyncPoint(_originalSubtitles[leftIndex], leftIndex, right, leftIndex));
+        // No other-subtitle line belongs to a video position, so no right index (-1).
+        AddSyncPoint(new SyncPoint(_originalSubtitles[leftIndex], leftIndex, right, -1));
     }
 
     /// <summary>
@@ -347,7 +380,9 @@ public partial class PointSyncViaOtherViewModel : ObservableObject
     /// </summary>
     private void AddSyncPoint(SyncPoint syncPoint)
     {
-        var existing = SyncPoints.FirstOrDefault(p => p.LeftIndex == syncPoint.LeftIndex);
+        // Two points on lines with the same start time cannot define a speed factor - PointSyncer
+        // would silently apply only the first offset - so the new one re-points the old one.
+        var existing = SyncPoints.FirstOrDefault(p => p.LeftIndex == syncPoint.LeftIndex || p.LeftStartTime == syncPoint.LeftStartTime);
         if (existing != null)
         {
             SyncPoints.Remove(existing);

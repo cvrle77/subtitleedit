@@ -14,6 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace Nikse.SubtitleEdit.Logic.Media;
 
@@ -571,7 +572,7 @@ public class FfmpegGenerator
         string filterParameter;
         if (subtitleIsImage)
         {
-            imageSubtitleInput = $"{GetImageSubtitleOffset(cutStart, assaSubtitleFileName)} -i \"{assaSubtitleFileName}\"";
+            imageSubtitleInput = $"{GetImageSubtitleOffset(cutStart, assaSubtitleFileName, inputVideoFileName)} -i \"{assaSubtitleFileName}\"";
             withSubtitles = mode3D == Export3DMode.None
                 ? $"{mainVideoStream}scale={width}:{height}[video];[{inputCount}:s]scale={width}:{height}[subs];[video][subs]overlay={ImageSubtitleOverlayOptions}"
                 : MakeStereo3DGraph($"{mainVideoStream}scale={width}:{height}", $"[{inputCount}:s]scale={width}:{height}", null, width, height, mode3D, depth3D);
@@ -632,11 +633,13 @@ public class FfmpegGenerator
     /// ffmpeg restarts every input at zero: a video seeked with "-ss" begins at the cut, and a
     /// sup begins at its first segment - so without an offset a sup whose first subtitle is at
     /// 11:19 showed it on the first frame, and every later one that much too early. The offset
-    /// is the sup's own start minus the cut. Empty when that is zero.
+    /// is the sup's own start minus the cut. Empty when that is zero. The sup is on the player's
+    /// timeline, which is ahead of ffmpeg's (the cut) by the video's timeline offset (#16966).
     /// </summary>
-    private static string GetImageSubtitleOffset(string? cutStart, string imageSubtitleFileName)
+    private static string GetImageSubtitleOffset(string? cutStart, string imageSubtitleFileName, string inputVideoFileName)
     {
-        var offset = GetFirstSupSegmentSeconds(imageSubtitleFileName) - GetSeekSeconds(cutStart);
+        var offset = GetFirstSupSegmentSeconds(imageSubtitleFileName) - GetSeekSeconds(cutStart) -
+                     WaveFileExtractor.GetTimelineOffsetMilliseconds(inputVideoFileName) / 1000.0;
         if (Math.Abs(offset) < 0.0005)
         {
             return string.Empty;
@@ -784,6 +787,17 @@ public class FfmpegGenerator
     public static string GetScreenShot(string inputFileName, string timeCode, string colorMatrix = "")
     {
         timeCode = NormalizeFfmpegTimeCode(timeCode);
+
+        // The time is on the player's timeline, "-ss" on ffmpeg's (#16966).
+        if (TryGetFfmpegSeconds(timeCode, out var playerSeconds))
+        {
+            var ffmpegSeconds = WaveFileExtractor.ToFfmpegSeconds(inputFileName, playerSeconds);
+            if (ffmpegSeconds != playerSeconds)
+            {
+                timeCode = ffmpegSeconds.ToString("0.###", CultureInfo.InvariantCulture);
+            }
+        }
+
         var outputFileName = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.png");
         var vfMatrix = string.Empty;
         if (!string.IsNullOrEmpty(colorMatrix))
@@ -1051,19 +1065,78 @@ public class FfmpegGenerator
         return FfmpegHelper.GetFfmpegLocation();
     }
 
+    private static readonly object RubberbandCacheLock = new();
+    private static string? _rubberbandCacheKey;
+    private static bool _rubberbandCacheValue;
+
     /// <summary>
-    /// Check if FFmpeg has rubberband filter support.
+    /// Check if FFmpeg has rubberband filter support. Running "ffmpeg -filters" takes tens of
+    /// milliseconds (far more on a cold start or with a virus scanner), so the answer is cached
+    /// per ffmpeg binary - path plus write time, so a replaced or updated ffmpeg is probed again.
     /// </summary>
     public static bool IsRubberbandAvailable()
     {
+        var ffmpegLocation = GetFfmpegLocation();
+        var cacheKey = GetRubberbandCacheKey(ffmpegLocation);
+        lock (RubberbandCacheLock)
+        {
+            if (cacheKey == _rubberbandCacheKey)
+            {
+                return _rubberbandCacheValue;
+            }
+        }
+
+        var available = ProbeRubberband(ffmpegLocation);
+        lock (RubberbandCacheLock)
+        {
+            _rubberbandCacheKey = cacheKey;
+            _rubberbandCacheValue = available;
+        }
+
+        return available;
+    }
+
+    /// <summary>
+    /// <see cref="IsRubberbandAvailable"/> without blocking the caller on a first probe.
+    /// </summary>
+    public static Task<bool> IsRubberbandAvailableAsync()
+    {
+        var cacheKey = GetRubberbandCacheKey(GetFfmpegLocation());
+        lock (RubberbandCacheLock)
+        {
+            if (cacheKey == _rubberbandCacheKey)
+            {
+                return Task.FromResult(_rubberbandCacheValue);
+            }
+        }
+
+        return Task.Run(IsRubberbandAvailable);
+    }
+
+    private static string GetRubberbandCacheKey(string ffmpegLocation)
+    {
         try
         {
-            var process = new Process
+            return File.Exists(ffmpegLocation)
+                ? ffmpegLocation + "|" + File.GetLastWriteTimeUtc(ffmpegLocation).Ticks.ToString(CultureInfo.InvariantCulture)
+                : ffmpegLocation;
+        }
+        catch
+        {
+            return ffmpegLocation;
+        }
+    }
+
+    private static bool ProbeRubberband(string ffmpegLocation)
+    {
+        try
+        {
+            using var process = new Process
             {
                 StartInfo =
                 {
-                    FileName = GetFfmpegLocation(),
-                    Arguments = "-filters",
+                    FileName = ffmpegLocation,
+                    Arguments = "-hide_banner -filters",
                     UseShellExecute = false,
                     CreateNoWindow = true,
                     RedirectStandardOutput = true,
@@ -1073,6 +1146,7 @@ public class FfmpegGenerator
 #pragma warning disable CA1416 // Validate platform compatibility
             _ = process.Start();
 #pragma warning restore CA1416 // Validate platform compatibility
+            var errorTask = process.StandardError.ReadToEndAsync();
             var output = process.StandardOutput.ReadToEnd();
             process.WaitForExit(5000);
             return output.Contains("rubberband");
@@ -2045,6 +2119,16 @@ public class FfmpegGenerator
         CutVideoTransitionOptions? transitions,
         string videoEncoding)
     {
+        // The ranges are on the player's timeline; seeks and trims are on ffmpeg's (#16966).
+        var offsetSeconds = WaveFileExtractor.GetTimelineOffsetMilliseconds(inputFileName) / 1000.0;
+        if (offsetSeconds > 0)
+        {
+            ranges = ranges
+                .Select(r => (r.Start.HasValue ? Math.Max(0, r.Start.Value - offsetSeconds) : r.Start,
+                              r.End.HasValue ? Math.Max(0, r.End.Value - offsetSeconds) : r.End))
+                .ToList();
+        }
+
         if (transitions is { UsesPlan: true })
         {
             var plan = CutVideoTransitionPlan.Create(ranges, transitions);
@@ -2535,6 +2619,7 @@ public class FfmpegGenerator
         int sampleRate = 24000,
         double minimumSeconds = 0)
     {
+        (startSeconds, durationSeconds) = WaveFileExtractor.ToFfmpegRange(videoFileName, startSeconds, durationSeconds);
         var start = startSeconds.ToString("0.000", CultureInfo.InvariantCulture);
         var duration = FormatClipDuration(durationSeconds);
 
@@ -2576,6 +2661,7 @@ public class FfmpegGenerator
        int sampleRate = 16000,
        string audioBitRate = "32k")
     {
+        (startSeconds, durationSeconds) = WaveFileExtractor.ToFfmpegRange(videoFileName, startSeconds, durationSeconds);
         var start = startSeconds.ToString("0.000", CultureInfo.InvariantCulture);
         var duration = FormatClipDuration(durationSeconds);
 

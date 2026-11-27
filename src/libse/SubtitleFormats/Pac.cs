@@ -1267,6 +1267,111 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
 
         public bool Save(string fileName, Stream stream, Subtitle subtitle)
         {
+            // No code page and no code page picker (Subtitle Edit 5): there are no file bytes to
+            // detect from when saving, and every subtitle was written with the Latin (Czech)
+            // fallback - Greek, Cyrillic, Hebrew, Chinese... came out as "?". Pick it from the
+            // text instead, for this save only: the instance can be shared (a format list).
+            if (CodePage != -1 || IsFpc || BatchMode || GetPacEncodingImplementation != null)
+            {
+                return SaveWithCodePage(fileName, stream, subtitle);
+            }
+
+            CodePage = GetCodePageFromText(subtitle);
+            try
+            {
+                return SaveWithCodePage(fileName, stream, subtitle);
+            }
+            finally
+            {
+                CodePage = -1;
+            }
+        }
+
+        /// <summary>
+        /// The code page for writing <paramref name="subtitle"/>: the script with the most
+        /// letters, Latin when no other script has more.
+        /// </summary>
+        public static int GetCodePageFromText(Subtitle subtitle)
+        {
+            var text = string.Join(" ", subtitle.Paragraphs.Select(p => p.Text));
+            int latin = 0, hangul = 0, kana = 0, han = 0;
+            foreach (var c in text)
+            {
+                if (!char.IsLetter(c))
+                {
+                    continue;
+                }
+
+                if (c < 0x0250)
+                {
+                    latin++;
+                }
+                else if (c >= 0xAC00 && c <= 0xD7A3)
+                {
+                    hangul++;
+                }
+                else if (c >= 0x3040 && c <= 0x30FF)
+                {
+                    kana++;
+                }
+                else if (c >= 0x4E00 && c <= 0x9FFF)
+                {
+                    han++;
+                }
+            }
+
+            if (hangul > 0 && hangul + han > latin)
+            {
+                return CodePageKorean;
+            }
+
+            if (kana > 0 && kana + han > latin)
+            {
+                return CodePageJapanese;
+            }
+
+            if (han > latin)
+            {
+                return CanEncode(EncodingChineseSimplified, text) ? CodePageChineseSimplified : CodePageChineseTraditional;
+            }
+
+            var best = CodePageLatin;
+            var bestCount = latin;
+            foreach (var codePage in new[] { CodePageGreek, CodePageCyrillic, CodePageHebrew, CodePageArabic, CodePageThai })
+            {
+                var count = CountScriptLetters(text, codePage);
+                if (count > bestCount)
+                {
+                    best = codePage;
+                    bestCount = count;
+                }
+            }
+
+            return best;
+        }
+
+        private static bool CanEncode(int encodingCodePage, string text)
+        {
+            try
+            {
+                var encoding = Encoding.GetEncoding(encodingCodePage, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
+                encoding.GetBytes(text.Where(c => c >= 0x4E00 && c <= 0x9FFF).ToArray());
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// The secondary code page the last load used: the one set, or the one detected from the
+        /// flagged lines. -1 when there is none.
+        /// </summary>
+        public int LoadedSecondaryCodePage => SecondaryCodePage >= 0 ? SecondaryCodePage : _detectedSecondaryCodePage;
+
+        private bool SaveWithCodePage(string fileName, Stream stream, Subtitle subtitle)
+        {
             _fileName = fileName;
 
             // header
@@ -2252,7 +2357,8 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
         /// <summary>
         /// Screen's language codes, as written in the "Lang:" line of the story header (the same
         /// codes are used in CHK files) - e.g. SIM = Simplified Chinese, DKO = Korean DVB.
-        /// Latin languages are left to <see cref="CodePageDetectionOrder"/>.
+        /// The common Latin languages map to Latin: short all-caps Latin text can read as real
+        /// Greek words ("SE" = "ΣΕ"), so a header that names the language decides.
         /// </summary>
         private static readonly Dictionary<string, int> LanguageHeaderCodePages = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
         {
@@ -2268,6 +2374,9 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
             { "TUR", CodePageLatinTurkish },
             { "POR", CodePageLatinPortuguese }, { "DPT", CodePageLatinPortuguese },
             { "CSK", CodePageLatinCzech }, { "CZE", CodePageLatinCzech },
+            { "ESP", CodePageLatin }, { "SPA", CodePageLatin }, { "ENG", CodePageLatin }, { "FRA", CodePageLatin }, { "FRE", CodePageLatin },
+            { "DEU", CodePageLatin }, { "GER", CodePageLatin }, { "ITA", CodePageLatin }, { "NLD", CodePageLatin }, { "DUT", CodePageLatin },
+            { "DAN", CodePageLatin }, { "SWE", CodePageLatin }, { "NOR", CodePageLatin }, { "FIN", CodePageLatin }, { "CAT", CodePageLatin },
         };
 
         /// <summary>
@@ -2641,6 +2750,11 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
                     buffer[i + 4] == ':')
                 {
                     var start = i + 5;
+                    while (start < buffer.Length && start - (i + 5) < 3 && buffer[start] == 0x20)
+                    {
+                        start++; // "Lang: ESP"
+                    }
+
                     var end = start;
                     while (end < buffer.Length && end - start < 8 && buffer[end] > 0x20 && buffer[end] < 0x7F)
                     {
@@ -2662,13 +2776,34 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
         private static bool IsPlausibleDecoding(int codePage, Subtitle subtitle)
         {
             int letters = 0, ascii = 0, hangul = 0, han = 0, kana = 0, script = 0;
+            int words = 0, mixedWords = 0;
             foreach (var p in subtitle.Paragraphs)
             {
-                foreach (var c in p.Text)
+                bool wordHasAscii = false, wordHasScript = false;
+                foreach (var c in p.Text + " ")
                 {
                     if (!char.IsLetter(c))
                     {
+                        if (wordHasAscii || wordHasScript)
+                        {
+                            words++;
+                            if (wordHasAscii && wordHasScript)
+                            {
+                                mixedWords++;
+                            }
+                        }
+
+                        wordHasAscii = wordHasScript = false;
                         continue;
+                    }
+
+                    if (c < 0x80)
+                    {
+                        wordHasAscii = true;
+                    }
+                    else if (IsInScript(codePage, c))
+                    {
+                        wordHasScript = true;
                     }
 
                     letters++;
@@ -2708,6 +2843,14 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
                     return kana > 0 && kana >= (kana + han) * 0.2;
                 case CodePageGreek:
                 case CodePageCyrillic:
+                    // Latin read with the Greek table keeps R and Z as they are ("ΠΟR", "ΝΑRZΟ");
+                    // real Greek or Cyrillic words don't mix in Latin letters
+                    if (mixedWords >= 2 && mixedWords * 10 > words)
+                    {
+                        return false;
+                    }
+
+                    return script > 0 && script >= letters * 0.6;
                 case CodePageHebrew:
                 case CodePageArabic:
                 case CodePageThai:

@@ -145,6 +145,7 @@ public class LanguageSettingsShortcuts
     public string TextBoxCut2 { get; set; }
     public string TextBoxPaste { get; set; }
     public string TextBoxPaste2 { get; set; }
+    public string TextBoxPasteAndAutoBreak { get; set; }
     public string TextBoxCopy { get; set; }
     public string TextBoxCopy2 { get; set; }
     public string TextBoxSelectAll { get; set; }
@@ -195,6 +196,8 @@ public class LanguageSettingsShortcuts
     public string BurnIn { get;  set; }
     public string GenerateTransparent { get;  set; }
     public string UndockVideoControls { get; set; }
+    public string UndockVideoOnly { get; set; }
+    public string UndockWaveformOnly { get; set; }
     public string RedockVideoControls { get; set; }
     public string GenerateBlankVideo { get; set; }
     public string ReencodeVideo { get; set; }
@@ -262,6 +265,7 @@ public class LanguageSettingsShortcuts
     public string ImportImageSubtitleForEdit { get; set; }
     public string ShowPointSyncViaOther { get; set; }
     public string ShowPointSync { get; set; }
+    public string ShowOcrImage { get; set; }
     public string ShowMediaInformation { get; set; }
     public string ChooseSubtitleFormat { get; set; }
     public string TrimWhitespaceSelectedLines { get; set; }
@@ -507,6 +511,7 @@ public class LanguageSettingsShortcuts
         TextBoxCut2 = "Text box: Cut (alternative)";
         TextBoxPaste = "Text box: Paste";
         TextBoxPaste2 = "Text box: Paste (alternative)";
+        TextBoxPasteAndAutoBreak = "Text box: Paste and auto-break";
         TextBoxCopy = "Text box: Copy";
         TextBoxCopy2 = "Text box: Copy (alternative)";
         TextBoxSelectAll = "Text box: Select all";
@@ -557,6 +562,8 @@ public class LanguageSettingsShortcuts
         BurnIn = "Generate video with burned-in subtitles";
         GenerateTransparent = "Generate transparent video with subtitles";
         UndockVideoControls = "Un-dock video controls";
+        UndockVideoOnly = "Un-dock video only";
+        UndockWaveformOnly = "Un-dock waveform only";
         RedockVideoControls = "Re-dock video controls";
         GenerateBlankVideo = "Generate blank video";
         ReencodeVideo = "Re-encode video";
@@ -624,6 +631,7 @@ public class LanguageSettingsShortcuts
         ImportImageSubtitleForEdit = "Import image-based subtitle for edit";
         ShowPointSyncViaOther = "Show point sync via other subtitle";
         ShowPointSync = "Show point sync";
+        ShowOcrImage = "Show OCR image";
         ShowMediaInformation = "Show media information";
         ChooseSubtitleFormat = "Choose subtitle format";
         TrimWhitespaceSelectedLines = "Trim whitespace (selected lines)";
@@ -661,12 +669,12 @@ public class LanguageSettingsShortcuts
         CopyTextFromOriginalToClipboard = "Copy text from original to clipboard (selected lines)";
         CopyPlainTextToClipboard = "Copy plain text to clipboard (selected lines)";
         CopyPlainTextFromOriginalToClipboard = "Copy plain text from original to clipboard (selected lines)";
-        AssaDraw = "ASSA Draw";
-        AssaGenerateProgressBar = "ASSA Generate progress bar";
-        AssaGenerateBackgroundBox = "ASSA Generate background box";
-        AssaStyles = "ASSA Styles";
-        AssaAttachments = "ASSA Attachments";   
-        AssaProperties = "ASSA Properties";
+        AssaDraw = "ASSA draw";
+        AssaGenerateProgressBar = "ASSA generate progress bar";
+        AssaGenerateBackgroundBox = "ASSA generate background box";
+        AssaStyles = "ASSA styles";
+        AssaAttachments = "ASSA attachments";
+        AssaProperties = "ASSA properties";
         RecalculateDurationSelectedLines = "Recalculate duration (selected lines)";
         SetDurationMaxCpsSelectedLines = "Set duration to max CPS (selected lines)";
         ToggleWaveformAndSpectrogramHeight = "Cycle waveform/spectrogram divided height";

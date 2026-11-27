@@ -23,6 +23,10 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
 
         public override string Extension => ".xml";
 
+        // IsMine accepts these too; listing them keeps this format ahead of Timed Text 1.0
+        // (which lists them as well) when a .ttml/.dfxp file is opened.
+        public override List<string> AlternateExtensions => new List<string> { ".ttml", ".dfxp" };
+
         // The reader stores the teletext row a subtitle starts on in MarginV and the region id in
         // Paragraph.Region - the video preview positions from them like it does for an STL.
         public override bool HasPositionSupport => true;
@@ -961,6 +965,7 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
         public override void LoadSubtitle(Subtitle subtitle, List<string> lines, string fileName)
         {
             _errorCount = 0;
+            ResetLoadFrameRate();
 
             var xml = new XmlDocument { XmlResolver = null, PreserveWhitespace = true };
             try
@@ -1008,7 +1013,7 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
                     }
                 }
 
-                Configuration.Settings.General.CurrentFrameRate = rate;
+                SetLoadFrameRate(rate);
             }
 
             var cellRows = CellRows;
@@ -1174,7 +1179,7 @@ namespace Nikse.SubtitleEdit.Core.SubtitleFormats
 
             foreach (var (node, parts, region, regionId, textAlign) in paragraphData)
             {
-                TimedText10.ExtractTimeCodes(node, subtitle, out var begin, out var end);
+                TimedText10.ExtractTimeCodes(node, subtitle, LoadFrameRate, out var begin, out var end);
                 var text = BuildText(parts, skipBoxTags);
 
                 var row = region?.Row ?? -1;

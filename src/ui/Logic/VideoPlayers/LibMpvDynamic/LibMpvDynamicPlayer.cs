@@ -53,6 +53,12 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
     private string? _pendingLoadFileName;
     private double _pendingLoadStartPositionSeconds;
 
+    /// <summary>
+    /// Whether the core is up (mpv_initialize and the render context done). It only comes up
+    /// with the first render pass of the control that hosts this player.
+    /// </summary>
+    public bool IsCoreInitialized => _coreInitialized;
+
     // Observed-property caches, kept current by the mpv event thread (see StartEventLoop).
     // While _eventLoopActive the pause/speed/duration/eof getters read these instead of
     // doing a synchronous P/Invoke into the core per call. Doubles go through Interlocked
@@ -548,6 +554,13 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
         {
             _pendingVolume = null;
             SetVolumeNow(pendingVolume);
+        }
+
+        // A player made after the flip was set (fullscreen, layout rebuild, undock) - vf is a
+        // global option, so it also holds for every file this player loads later (#17012).
+        if (SessionVideoFlip != VideoFlipMode.None)
+        {
+            ApplyVideoFlip();
         }
 
         var pendingFileName = Interlocked.Exchange(ref _pendingLoadFileName, null);
@@ -1506,14 +1519,17 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
 
         // Initialize mpv first
         var err = _mpvInitialize(_mpv);
-        if (err < 0)
+        var coreInitialized = err >= 0;
+        if (!coreInitialized)
         {
             Se.LogError(new InvalidOperationException(GetErrorString(err)), "LibMpvDynamicPlayer InitializeWithOpenGL mpv_initialize");
         }
-        else
-        {
-            MarkCoreInitialized();
-        }
+
+        // Not yet: flipping the core to initialized releases a LoadFile waiting on another
+        // thread, and a loadfile issued before mpv_render_context_create fails the vo with
+        // "No render context set" - the file plays with no picture. The mpv Metal player renders
+        // on its own thread, so that LoadFile won the race most of the time (fullscreen lost its
+        // video 3 out of 4 times). Marked below, once the render context exists.
 
         // Create OpenGL init params
         var initParams = new MpvOpenGlInitParams
@@ -1572,6 +1588,11 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
         finally
         {
             Marshal.FreeHGlobal(initParamsPtr);
+
+            if (coreInitialized)
+            {
+                MarkCoreInitialized();
+            }
         }
     }
 
@@ -1611,14 +1632,13 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
         SetClipboardBackendsOption();
 
         var err = _mpvInitialize(_mpv);
-        if (err < 0)
+        var coreInitialized = err >= 0;
+        if (!coreInitialized)
         {
             Se.LogError(new InvalidOperationException(GetErrorString(err)), "LibMpvDynamicPlayer InitializeWithMetal mpv_initialize");
         }
-        else
-        {
-            MarkCoreInitialized();
-        }
+
+        // Marked once the render context exists - see InitializeWithOpenGL.
 
         // Build mpv_metal_init_params: device (required) + layer (optional).
         // With a layer set, mpv handles nextDrawable / presentDrawable internally.
@@ -1673,6 +1693,11 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
         finally
         {
             Marshal.FreeHGlobal(initParamsPtr);
+
+            if (coreInitialized)
+            {
+                MarkCoreInitialized();
+            }
         }
     }
 
@@ -1989,6 +2014,7 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
         // Reset any end-of-playback bound from a previous file (see audio-only handling below).
         SetOptionString("end", "none");
         _audioEndBound = null;
+        _playbackEndOverridden = false;
         _lastRawTimePos = -1;
 
         // Open at the wanted position instead of at 0:00 - a seek issued once the file is up
@@ -2197,6 +2223,7 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
         _pausedValue = null;
         CancelPendingExactSeek();
         _audioEndBound = null;
+        _playbackEndOverridden = false;
         _lastRawTimePos = -1;
 
         EnsureNotDisposed();
@@ -2359,6 +2386,30 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
         return _lastRawTimePos < 0 || !_audioEndBound.HasValue || _lastRawTimePos >= _audioEndBound.Value - 2.0;
     }
 
+    internal bool IsPlaybackEndReached => IsEofReached();
+
+    // True while SetPlaybackEnd holds a temporary end: EOF then means that end, not the file's.
+    private bool _playbackEndOverridden;
+
+    // Clearing the preview restores the audio-only file bound that stops the synthetic picture.
+    internal bool SetPlaybackEnd(double? seconds)
+    {
+        if (!IsCoreUp)
+        {
+            return false;
+        }
+
+        _playbackEndOverridden = seconds.HasValue;
+        seconds ??= _audioEndBound is { } audioEnd ? Math.Round(audioEnd + 0.05, 1) : null;
+        var error = SetOptionString("end", seconds?.ToString(CultureInfo.InvariantCulture) ?? "none");
+        if (error < 0)
+        {
+            Se.LogError(new InvalidOperationException(GetErrorString(error)), "LibMpvDynamicPlayer SetPlaybackEnd");
+        }
+
+        return error >= 0;
+    }
+
     private bool IsEofReached()
     {
         if (_eventLoopActive)
@@ -2398,7 +2449,7 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
             // earlier in the session, _pausedValue still holds that stale seek target and
             // the cache below would return it, causing the position to "jump back" to the
             // last seek when playback completes. See #10835 / #10877.
-            if (_audioEndBound.HasValue && MightBeAtAudioEnd() && IsEofReached())
+            if (!_playbackEndOverridden && _audioEndBound.HasValue && MightBeAtAudioEnd() && IsEofReached())
             {
                 return _audioEndBound.Value;
             }
@@ -3090,7 +3141,7 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
             throw new InvalidOperationException(GetErrorString(err));
         }
 
-        MarkCoreInitialized();
+        // Marked once the render context exists - see InitializeWithOpenGL.
 
         // Build render context params for software rendering
         var apiTypeBytes = Encoding.UTF8.GetBytes(MPV_RENDER_API_TYPE_SW + "\0");
@@ -3136,6 +3187,7 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
         finally
         {
             Marshal.FreeHGlobal(apiTypePtr);
+            MarkCoreInitialized();
         }
     }
 
@@ -3236,6 +3288,60 @@ public sealed class LibMpvDynamicPlayer : IDisposable, IVideoPlayer
     public int SubRemove()
     {
         return DoSubtitleCommand("sub-remove");
+    }
+
+    /// <summary>
+    /// The video flip for this session (#17012), shared by every mpv player so the docked,
+    /// undocked and fullscreen players - and those rebuilt after a layout change - agree.
+    /// Not saved: a flipped video at the next start would look like a broken file.
+    /// </summary>
+    public static VideoFlipMode SessionVideoFlip { get; set; }
+
+    private const string VideoFlipFilterLabel = "@se_flip";
+    private VideoFlipMode _appliedVideoFlip;
+
+    /// <summary>
+    /// Applies <see cref="SessionVideoFlip"/> as a labeled mpv video filter. mpv draws the
+    /// subtitles (and OSD) after the video filters, so they are not flipped.
+    /// </summary>
+    public bool ApplyVideoFlip()
+    {
+        if (!IsCoreUp)
+        {
+            return false;
+        }
+
+        var flip = SessionVideoFlip;
+        if (flip == _appliedVideoFlip)
+        {
+            return true;
+        }
+
+        if (_appliedVideoFlip != VideoFlipMode.None)
+        {
+            DoMpvCommand("vf", "remove", VideoFlipFilterLabel);
+            _appliedVideoFlip = VideoFlipMode.None;
+        }
+
+        var filter = flip switch
+        {
+            VideoFlipMode.Horizontal => "hflip",
+            VideoFlipMode.Vertical => "vflip",
+            VideoFlipMode.HorizontalAndVertical => "lavfi=[hflip,vflip]",
+            _ => null,
+        };
+        if (filter == null)
+        {
+            return true;
+        }
+
+        if (DoMpvCommand("vf", "add", VideoFlipFilterLabel + ":" + filter) < 0)
+        {
+            return false;
+        }
+
+        _appliedVideoFlip = flip;
+        return true;
     }
 
     public void SetSubtitleVisibility(bool visible)

@@ -101,7 +101,7 @@ public class PointSyncViaOtherWindow : Window
         var buttonOk = UiUtil.MakeButtonOk(vm.OkCommand).WithBindIsEnabled(nameof(vm.IsOkEnabled));
         buttonOk.Classes.Add("primary");
         var buttonCancel = UiUtil.MakeButtonCancel(vm.CancelCommand);
-        var panelButtons = EditorChrome.MakeButtonBar(MakeGapLegend(), buttonApply, buttonCancel, buttonOk);
+        var panelButtons = EditorChrome.MakeButtonBar(MakeLegend(), buttonApply, buttonCancel, buttonOk);
 
         var content = new Grid
         {
@@ -155,6 +155,25 @@ public class PointSyncViaOtherWindow : Window
         };
         Closing += (_, _) => UiUtil.SaveWindowPosition(this);
         KeyDown += (_, e) => vm.OnKeyDown(e);
+    }
+
+    /// <summary>
+    /// The synced-line sample, then the gap badge legend.
+    /// </summary>
+    private static Control MakeLegend()
+    {
+        var panel = new Grid
+        {
+            ColumnSpacing = 16,
+            ColumnDefinitions =
+            {
+                new ColumnDefinition(GridLength.Auto),
+                new ColumnDefinition(new GridLength(1, GridUnitType.Star)),
+            },
+        };
+        panel.Add(PointSyncChrome.MakeSyncedLineLegend(), 0, 0);
+        panel.Add(MakeGapLegend(), 0, 1);
+        return panel;
     }
 
     /// <summary>
@@ -383,14 +402,7 @@ public class PointSyncViaOtherWindow : Window
         dataGrid.ItemsSource = vm.Subtitles;
         dataGrid.Columns.AddRange(new[]
         {
-            new SeTableViewColumn
-            {
-                Header = Se.Language.General.NumberSymbol,
-                CellTheme = UiUtil.TableViewCellTheme,
-                HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
-                Binding = new Binding(nameof(SubtitleLineViewModel.Number)),
-                Width = new GridLength(60), // content-sized (Auto) on the DataGrid; TableView treats Auto as star
-            },
+            PointSyncChrome.MakeSyncedNumberColumn(vm),
             new SeTableViewColumn
             {
                 Header = Se.Language.General.Show,
@@ -498,14 +510,7 @@ public class PointSyncViaOtherWindow : Window
         var columnManager = new TableViewColumnManager(dataGridSubtitle);
         foreach (var column in new TableViewColumn[]
                  {
-                     new SeTableViewColumn
-                     {
-                         Header = Se.Language.General.NumberSymbol,
-                         CellTheme = UiUtil.TableViewCellTheme,
-                         HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
-                         Binding = new Binding(nameof(SubtitleLineViewModel.Number)),
-                         Width = new GridLength(60), // content-sized (Auto) on the DataGrid; TableView treats Auto as star
-                     },
+                     PointSyncChrome.MakeSyncedNumberColumn(vm),
                      new SeTableViewColumn
                      {
                          Header = Se.Language.General.Show,

@@ -165,6 +165,7 @@ public partial class AutoTranslateViewModel : ObservableObject
             new MyMemoryApi(),
             new ChatGptTranslate(),
             new OpenAiCompatibleTranslate(),
+            new OpenAiCompatibleAdvancedTranslate(),
             new LmStudioTranslate(),
             new LmStudioAdvancedTranslate(),
             new OllamaTranslate(),
@@ -209,6 +210,13 @@ public partial class AutoTranslateViewModel : ObservableObject
 
     public void Initialize(Subtitle subtitle)
     {
+        _dictionaryMatches.Clear();
+        _dictionaryAvailability = null;
+        _loadingDictionarySetting = true;
+        ShowPostProcessDictionary = Se.Settings.AutoTranslate.ShowPostProcessDictionary;
+        UsePostProcessDictionary = Se.Settings.AutoTranslate.UsePostProcessDictionary;
+        _loadingDictionarySetting = false;
+        RefreshDictionaryRows();
         _subtitle = new Subtitle(subtitle, false);
         LoadSettings();
     }
@@ -236,6 +244,7 @@ public partial class AutoTranslateViewModel : ObservableObject
     private void LoadSettings()
     {
         Configuration.Settings.Tools.OllamaApiUrl = Se.Settings.AutoTranslate.OllamaUrl;
+        Configuration.Settings.Tools.OllamaApiKey = Se.Settings.AutoTranslate.OllamaApiKey;
         Configuration.Settings.Tools.OllamaModel = Se.Settings.AutoTranslate.OllamaModel;
         Configuration.Settings.Tools.OllamaPrompt = Se.Settings.AutoTranslate.OllamaPrompt;
 
@@ -268,6 +277,7 @@ public partial class AutoTranslateViewModel : ObservableObject
         Configuration.Settings.Tools.OpenAiCompatibleTranslatePrompt = Se.Settings.AutoTranslate.OpenAiCompatiblePrompt;
 
         Configuration.Settings.Tools.LmStudioApiUrl = Se.Settings.AutoTranslate.LmStudioApiUrl;
+        Configuration.Settings.Tools.LmStudioApiKey = Se.Settings.AutoTranslate.LmStudioApiKey;
         Configuration.Settings.Tools.LmStudioModel = Se.Settings.AutoTranslate.LmStudioModel;
         Configuration.Settings.Tools.LmStudioPrompt = Se.Settings.AutoTranslate.LmStudioPrompt;
 
@@ -415,6 +425,7 @@ public partial class AutoTranslateViewModel : ObservableObject
         if (engineType == typeof(LmStudioTranslate))
         {
             Configuration.Settings.Tools.LmStudioApiUrl = apiUrl.Trim();
+            Configuration.Settings.Tools.LmStudioApiKey = apiKey.Trim();
             Configuration.Settings.Tools.LmStudioModel = apiModel.Trim();
         }
 
@@ -423,12 +434,17 @@ public partial class AutoTranslateViewModel : ObservableObject
             Se.Settings.AutoTranslate.LlamaCppUseRemoteServer = LlamaCppUseRemoteServer;
             if (LlamaCppUseRemoteServer)
             {
-                // Remote mode: persist the user-entered endpoint.
+                // Remote mode: persist the user-entered endpoint and its optional key.
                 Configuration.Settings.Tools.LlamaCppApiUrl = apiUrl.Trim();
                 Se.Settings.AutoTranslate.LlamaCppApiUrl = apiUrl.Trim();
+                Se.Settings.AutoTranslate.LlamaCppApiKey = apiKey.Trim();
             }
             // Local mode stays server-managed: the API URL is set by LlamaCppServerManager and the
             // model is persisted via OnSelectedLlamaCppModelChanged.
+
+            // Both llama.cpp engines read the key from here. It belongs to the external server:
+            // the one Subtitle Edit starts itself asks for none and must not be sent the saved key.
+            Configuration.Settings.Tools.LlamaCppApiKey = LlamaCppUseRemoteServer ? apiKey.Trim() : string.Empty;
 
             // Model-specific prompt/sampling only apply in local mode, where we know which curated
             // model the server runs (e.g. Hy-MT2's trained-in prompt); a remote server's model is
@@ -437,25 +453,42 @@ public partial class AutoTranslateViewModel : ObservableObject
             var curatedModel = LlamaCppUseRemoteServer ? null : SelectedLlamaCppModel?.Model;
             LlamaCppServerManager.ApplyTranslatePromptSettings(curatedModel);
         }
+        else
+        {
+            // Another engine runs no local model either: clear the model-specific prompt/sampling as
+            // for a remote server, or the advanced engines send that sampling for every field left unset.
+            LlamaCppServerManager.ApplyTranslatePromptSettings(null);
+        }
 
         if (engineType == typeof(OllamaTranslate))
         {
             Configuration.Settings.Tools.OllamaApiUrl = apiUrl.Trim();
+            Configuration.Settings.Tools.OllamaApiKey = apiKey.Trim();
             Configuration.Settings.Tools.OllamaModel = apiModel.Trim();
             Se.Settings.AutoTranslate.OllamaUrl = apiUrl.Trim();
+            Se.Settings.AutoTranslate.OllamaApiKey = apiKey.Trim();
             Se.Settings.AutoTranslate.OllamaModel = apiModel.Trim();
         }
 
         if (engineType == typeof(OllamaAdvancedTranslate))
         {
             Se.Settings.AutoTranslate.OllamaAdvancedUrl = apiUrl.Trim();
+            Se.Settings.AutoTranslate.OllamaAdvancedApiKey = apiKey.Trim();
             Se.Settings.AutoTranslate.OllamaAdvancedModel = apiModel.Trim();
         }
 
         if (engineType == typeof(LmStudioAdvancedTranslate))
         {
             Se.Settings.AutoTranslate.LmStudioAdvancedUrl = apiUrl.Trim();
+            Se.Settings.AutoTranslate.LmStudioAdvancedApiKey = apiKey.Trim();
             Se.Settings.AutoTranslate.LmStudioAdvancedModel = apiModel.Trim();
+        }
+
+        if (engineType == typeof(OpenAiCompatibleAdvancedTranslate))
+        {
+            Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedUrl = apiUrl.Trim();
+            Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedApiKey = apiKey.Trim();
+            Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedModel = apiModel.Trim();
         }
 
         if (engineType == typeof(AnthropicTranslate))
@@ -600,6 +633,7 @@ public partial class AutoTranslateViewModel : ObservableObject
         Se.Settings.AutoTranslate.OpenAiCompatiblePrompt = Configuration.Settings.Tools.OpenAiCompatibleTranslatePrompt;
 
         Se.Settings.AutoTranslate.LmStudioApiUrl = Configuration.Settings.Tools.LmStudioApiUrl;
+        Se.Settings.AutoTranslate.LmStudioApiKey = Configuration.Settings.Tools.LmStudioApiKey;
         Se.Settings.AutoTranslate.LmStudioModel = Configuration.Settings.Tools.LmStudioModel;
         Se.Settings.AutoTranslate.LmStudioPrompt = Configuration.Settings.Tools.LmStudioPrompt;
 
@@ -736,6 +770,17 @@ public partial class AutoTranslateViewModel : ObservableObject
     {
         row.TranslatedText = text;
         HasTranslatedSomething = HasUsableTranslation;
+        if (_dictionaryMatches.ContainsKey(row))
+        {
+            // An edit by the user counts as having checked the dictionary's choice.
+            MarkDictionaryMatchChecked(row);
+            SyncDictionaryMarker(row);
+            RefreshDictionaryCounts();
+            if (ReferenceEquals(row, SelectedTranslateRow))
+            {
+                RefreshDictionarySelection();
+            }
+        }
     }
 
     [RelayCommand]
@@ -882,8 +927,8 @@ public partial class AutoTranslateViewModel : ObservableObject
     private async Task BrowseModel()
     {
         // OpenAI-compatible servers list their models at GET {base}/v1/models; Ollama uses /api/tags.
-        var isOpenAiStyle = SelectedAutoTranslator is OpenAiCompatibleTranslate or LmStudioTranslate or LmStudioAdvancedTranslate;
-        var apiKey = SelectedAutoTranslator is OpenAiCompatibleTranslate ? ApiKeyText : null;
+        var isOpenAiStyle = SelectedAutoTranslator is OpenAiCompatibleTranslate or OpenAiCompatibleAdvancedTranslate or LmStudioTranslate or LmStudioAdvancedTranslate;
+        var apiKey = ApiKeyText; // a server that asks for a key asks for it on the model list too
         var result = await _windowService.ShowDialogAsync<PickOllamaModelWindow, PickOllamaModelViewModel>(Window!, vm =>
         {
             if (isOpenAiStyle)
@@ -892,7 +937,7 @@ public partial class AutoTranslateViewModel : ObservableObject
             }
             else
             {
-                vm.Initialize(Se.Language.General.PickOllamaModel, ModelText, ApiUrlText);
+                vm.Initialize(Se.Language.General.PickOllamaModel, ModelText, ApiUrlText, apiKey: apiKey);
             }
         });
 
@@ -1145,25 +1190,62 @@ public partial class AutoTranslateViewModel : ObservableObject
             return;
         }
 
+        // Generate with AI sends the dialog's Extra request JSON as it stands in the box, saved or not.
         await _windowService.ShowDialogAsync<LlamaCppAdvancedSettingsWindow, LlamaCppAdvancedSettingsViewModel>(
             Window!,
-            vm => vm.Initialize(_subtitle.Paragraphs.Count > 0 ? GenerateLlamaCppAdvancedSynopsisAsync : null));
+            vm => vm.Initialize(_subtitle.Paragraphs.Count > 0
+                ? new AiReviewContextGenerate((owner, progress, cancellationToken) => GenerateLlamaCppAdvancedSynopsisAsync(owner, progress, cancellationToken, vm.RequestJson))
+                : null));
     }
 
     /// <summary>
     /// "Generate with AI" in the advanced settings (#16589): drafts names, terms and a synopsis
-    /// from the whole subtitle with the selected local model, like AI review's reference context.
+    /// from the whole subtitle with the selected engine's model, like AI review's reference context.
+    /// llama.cpp advanced uses the local model, or its external server when one is set; the other
+    /// advanced engines use their own server. The requests carry the dialog's Extra request JSON, as
+    /// the translate requests do.
     /// </summary>
-    private async Task<string?> GenerateLlamaCppAdvancedSynopsisAsync(Window owner, Action<int, int> progress, CancellationToken cancellationToken)
+    internal async Task<string?> GenerateLlamaCppAdvancedSynopsisAsync(Window owner, Action<int, int> progress, CancellationToken cancellationToken, string? extraRequestJson = null)
     {
         if (_cancellationTokenSource.IsCancellationRequested)
         {
             _cancellationTokenSource = new CancellationTokenSource();
         }
 
-        if (!await EnsureLlamaCppReady(owner))
+        // The dialog checks the box on OK, which has not happened yet: the same check, before any
+        // server is started or asked.
+        var requestJsonError = LlamaCppAdvancedClient.ValidateRequestJson(extraRequestJson);
+        if (requestJsonError != null)
         {
+            await MessageBox.Show(owner, Se.Language.Translate.ExtraRequestJson, requestJsonError, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return null;
+        }
+
+        string url;
+        var model = string.Empty;
+        string? apiKey = null;
+        string modelForLog;
+        if (SelectedAutoTranslator is AdvancedTranslatorBase advanced && (advanced is not LlamaCppAdvancedTranslate || LlamaCppUseRemoteServer))
+        {
+            // Ollama, LM Studio and OpenAI Compatible advanced, and llama.cpp advanced with an external
+            // server: the endpoint, model and key in the boxes, saved first so a value typed but not
+            // yet run is the one asked.
+            SaveSettings();
+            var endpoint = advanced.GetEndpoint();
+            url = endpoint.Url;
+            model = endpoint.Model ?? string.Empty;
+            apiKey = endpoint.ApiKey;
+            modelForLog = $"{advanced.Name} {url} {model}".TrimEnd();
+        }
+        else
+        {
+            if (!await EnsureLlamaCppReady(owner))
+            {
+                return null;
+            }
+
+            url = LlamaCppServerManager.ApiUrl;
+            modelForLog = SelectedLlamaCppModel?.Model?.FileName ?? string.Empty;
         }
 
         var lines = new List<string>();
@@ -1195,10 +1277,10 @@ public partial class AutoTranslateViewModel : ObservableObject
         // The advanced server runs with the user's context size (2048-262144), so the parts and the
         // answer must fit it - a fixed 3000-token part plus an uncapped reply overflowed 4096 (#16701).
         var contextSize = Math.Clamp(Se.Settings.AutoTranslate.LlamaCppAdvanced.ContextSize, 2048, 262144);
-        using var client = new AiReviewClient { Log = s => Se.WriteToolsLog(s, true) };
-        Se.WriteToolsLog($"llama.cpp advanced - Generate with AI: model {SelectedLlamaCppModel?.Model?.FileName}, server context size {contextSize}");
+        using var client = new AiReviewClient { Log = s => Se.WriteToolsLog(s, true), ExtraRequestJson = extraRequestJson?.Trim() ?? string.Empty };
+        Se.WriteToolsLog($"Advanced translate - Generate with AI: model {modelForLog}, server context size {contextSize}");
         return await AiReviewContextGenerator.GenerateAsync(lines, languageName,
-            (systemPrompt, userContent, jsonObject, ct) => client.ChatAsync(LlamaCppServerManager.ApiUrl, string.Empty, systemPrompt, userContent, ct, null, jsonObject, AiReviewContextGenerator.MaxAnswerTokens),
+            (systemPrompt, userContent, jsonObject, ct) => client.ChatAsync(url, model, systemPrompt, userContent, ct, apiKey, jsonObject, AiReviewContextGenerator.MaxAnswerTokens),
             progress, cancellationToken, (s, force) => Se.WriteToolsLog(s, force), AiReviewContextGenerator.TokensPerPartForContextSize(contextSize));
     }
 
@@ -1488,6 +1570,19 @@ public partial class AutoTranslateViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// Engines that show the API key box but also run with it empty: a LibreTranslate,
+    /// OpenAI-compatible, llama.cpp, Ollama or LM Studio server may ask for no key (the advanced
+    /// engines talk to the same servers), and MyMemory works without one (anonymous daily quota,
+    /// the key only raises the limit). These engines leave the key out of the request when it is
+    /// empty. Batch convert uses the same list for its start guard.
+    /// </summary>
+    internal static bool ApiKeyIsOptional(IAutoTranslator translator)
+    {
+        return translator is LibreTranslate or MyMemoryApi or OpenAiCompatibleTranslate
+            or LlamaCppTranslate or OllamaTranslate or LmStudioTranslate or AdvancedTranslatorBase;
+    }
+
     private async Task<bool> StartTranslation(IAutoTranslator translator)
     {
         _abort = false;
@@ -1495,10 +1590,7 @@ public partial class AutoTranslateViewModel : ObservableObject
         IsProgressEnabled = true;
         var engineType = translator.GetType();
 
-        // LibreTranslate and MyMemory keys are optional: MyMemory works without one (anonymous
-        // daily quota), the key only raises the limit, and MakeUrl leaves it out when empty.
-        if (ApiKeyIsVisible && string.IsNullOrWhiteSpace(ApiKeyText) &&
-            engineType != typeof(LibreTranslate) && engineType != typeof(MyMemoryApi))
+        if (ApiKeyIsVisible && string.IsNullOrWhiteSpace(ApiKeyText) && !ApiKeyIsOptional(translator))
         {
             IsProgressEnabled = false;
             await MessageBox.Show(
@@ -1610,9 +1702,13 @@ public partial class AutoTranslateViewModel : ObservableObject
 
         // do translation in background
 #pragma warning disable CS4014
+        var dictionary = IsPostProcessDictionaryActive
+            ? TranslationPostProcessDictionary.Get(sourceLanguage, targetLanguage, Se.TranslationPostProcessDictionariesFolder)
+            : null;
+        var completedRows = dictionary != null || HasDictionaryMatches ? new List<TranslateRow>() : null;
         Task.Run(() =>
         {
-            DoTranslate(sourceLanguage, targetLanguage, translator, _cancellationTokenSource.Token);
+            DoTranslate(sourceLanguage, targetLanguage, translator, _cancellationTokenSource.Token, dictionary, completedRows);
         });
 #pragma warning restore CS4014
         return true;
@@ -1627,13 +1723,13 @@ public partial class AutoTranslateViewModel : ObservableObject
         Se.Settings.AutoTranslate.AutoTranslateLastTarget = targetLanguage.Code;
     }
 
-    private async Task DoTranslate(TranslationPair sourceLanguage, TranslationPair targetLanguage, IAutoTranslator translator, CancellationToken cancellationToken)
+    private async Task DoTranslate(TranslationPair sourceLanguage, TranslationPair targetLanguage, IAutoTranslator translator, CancellationToken cancellationToken, TranslationPostProcessDictionary? dictionary, List<TranslateRow>? completedRows)
     {
         try
         {
             if (_onlyRowIndices.Count > 0)
             {
-                await TranslateSelectedRows(sourceLanguage, targetLanguage, translator, cancellationToken);
+                await TranslateSelectedRows(sourceLanguage, targetLanguage, translator, cancellationToken, completedRows);
                 return; // the finally block below reports completion
             }
 
@@ -1643,7 +1739,7 @@ public partial class AutoTranslateViewModel : ObservableObject
                 start = Rows.IndexOf(selectedItem);
             }
 
-            await TranslateRange(Rows, start, EnqueueTranslateProgress, sourceLanguage, targetLanguage, translator, cancellationToken);
+            await TranslateRange(Rows, start, EnqueueTranslateProgress, sourceLanguage, targetLanguage, translator, cancellationToken, completedRows);
         }
         catch (OperationCanceledException) when (_abort || _cancellationTokenSource.IsCancellationRequested)
         {
@@ -1710,6 +1806,11 @@ public partial class AutoTranslateViewModel : ObservableObject
                 // Apply whatever is still queued first, so the final progress/selection below
                 // is the last word instead of being overridden by a stale queued update.
                 TranslateUiUpdates.Flush();
+                if (completedRows != null)
+                {
+                    // Finish using the engine drafts as context before changing the displayed translations.
+                    ApplyPostProcessDictionary(completedRows, dictionary);
+                }
 
                 IsTranslateEnabled = true;
                 IsProgressEnabled = false;
@@ -1730,7 +1831,7 @@ public partial class AutoTranslateViewModel : ObservableObject
                     SelectAndScrollToRow(Rows.IndexOf(lastTranslatedRow));
                 }
 
-                if (_autoStart && !_abort && !_translationFailed && HasTranslatedSomething)
+                if (_autoStart && !_abort && !_translationFailed && HasTranslatedSomething && !HasDictionaryMatches)
                 {
                     Ok();
                 }
@@ -1743,7 +1844,7 @@ public partial class AutoTranslateViewModel : ObservableObject
     /// translation, so lines are still merged and the rows above stay available as context.
     /// A run gets a list that ends at its last row, which keeps a batch from reaching past the selection.
     /// </summary>
-    private async Task TranslateSelectedRows(TranslationPair sourceLanguage, TranslationPair targetLanguage, IAutoTranslator translator, CancellationToken cancellationToken)
+    private async Task TranslateSelectedRows(TranslationPair sourceLanguage, TranslationPair targetLanguage, IAutoTranslator translator, CancellationToken cancellationToken, List<TranslateRow>? completedRows)
     {
         var total = _onlyRowIndices.Count;
         var finishedRows = 0;
@@ -1757,7 +1858,7 @@ public partial class AutoTranslateViewModel : ObservableObject
             var finishedBefore = finishedRows;
             var rows = new ObservableCollection<TranslateRow>(Rows.Take(last + 1));
             await TranslateRange(rows, first, index => EnqueueSelectedRowsProgress(finishedBefore + index - first, total),
-                sourceLanguage, targetLanguage, translator, cancellationToken);
+                sourceLanguage, targetLanguage, translator, cancellationToken, completedRows);
             finishedRows += last - first + 1;
         }
     }
@@ -1783,7 +1884,7 @@ public partial class AutoTranslateViewModel : ObservableObject
         return runs;
     }
 
-    private async Task TranslateRange(ObservableCollection<TranslateRow> rows, int start, Action<int> reportProgress, TranslationPair sourceLanguage, TranslationPair targetLanguage, IAutoTranslator translator, CancellationToken cancellationToken)
+    private async Task TranslateRange(ObservableCollection<TranslateRow> rows, int start, Action<int> reportProgress, TranslationPair sourceLanguage, TranslationPair targetLanguage, IAutoTranslator translator, CancellationToken cancellationToken, List<TranslateRow>? completedRows)
     {
         // Single-line mode forced by the user setting or the engine itself is permanent;
         // forceSingleLineMode may additionally be turned on temporarily after errors and
@@ -1808,11 +1909,11 @@ public partial class AutoTranslateViewModel : ObservableObject
             {
                 if (_abort || cancellationToken.IsCancellationRequested)
                 {
-                    Dispatcher.UIThread.Invoke(() => IsTranslateEnabled = true);
                     break;
                 }
 
                 var translatedCount = await advancedTranslator.TranslateBatchAsync(rows, index, sourceLanguage.Code, targetLanguage.Code, ApplyRowUpdateOnUiThread, cancellationToken);
+                completedRows?.AddRange(rows.Skip(index).Take(translatedCount));
                 index += translatedCount;
 
                 reportProgress(index);
@@ -1829,7 +1930,6 @@ public partial class AutoTranslateViewModel : ObservableObject
         {
             if (_abort || cancellationToken.IsCancellationRequested)
             {
-                Dispatcher.UIThread.Invoke(() => IsTranslateEnabled = true);
                 break;
             }
 
@@ -1843,6 +1943,7 @@ public partial class AutoTranslateViewModel : ObservableObject
 
             if (linesMergedAndTranslated > 0)
             {
+                completedRows?.AddRange(rows.Skip(index).Take(linesMergedAndTranslated));
                 noErrorCount++;
                 index += linesMergedAndTranslated;
 
@@ -1885,9 +1986,9 @@ public partial class AutoTranslateViewModel : ObservableObject
                 cancellationToken,
                 ApplyRowUpdateOnUiThread);
 
+            completedRows?.AddRange(rows.Skip(index).Take(translateCount));
             if (_abort || cancellationToken.IsCancellationRequested)
             {
-                Dispatcher.UIThread.Invoke(() => IsTranslateEnabled = true);
                 return;
             }
 
@@ -1900,7 +2001,6 @@ public partial class AutoTranslateViewModel : ObservableObject
 
                 if (_onlyCurrentLine)
                 {
-                    Dispatcher.UIThread.Invoke(() => IsTranslateEnabled = true);
                     break;
                 }
             }
@@ -1940,6 +2040,7 @@ public partial class AutoTranslateViewModel : ObservableObject
             LlamaCppAdvancedTranslate => settings.LlamaCppApiUrl,
             OllamaAdvancedTranslate => Se.Settings.AutoTranslate.OllamaAdvancedUrl,
             LmStudioAdvancedTranslate => Se.Settings.AutoTranslate.LmStudioAdvancedUrl,
+            OpenAiCompatibleAdvancedTranslate => Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedUrl,
             AnthropicTranslate => settings.AnthropicApiUrl,
             GroqTranslate => settings.GroqUrl,
             OpenRouterTranslate => settings.OpenRouterUrl,
@@ -2095,6 +2196,7 @@ public partial class AutoTranslateViewModel : ObservableObject
     partial void OnSelectedTargetLanguageChanged(TranslationPair? value)
     {
         UpdateFormalityVisibility();
+        RefreshDictionaryCounts();
     }
 
     partial void OnSelectedFormalityChanged(DeepLFormalityItem? value)
@@ -2315,13 +2417,15 @@ public partial class AutoTranslateViewModel : ObservableObject
 
             // Migrate away from models older builds defaulted to that the chat/completions
             // endpoint does not serve ("-pro" models, gpt-oss-120b) - they fail with
-            // "This is not a chat model" (#12078). Only on the official endpoint, so custom
-            // servers keep whatever model name the user configured.
+            // "This is not a chat model" (#12078) - and from models OpenAI has shut down.
+            // Only on the official endpoint, so custom servers keep whatever model name
+            // the user configured.
             var chatGptModel = Configuration.Settings.Tools.ChatGptModel;
             var isOfficialChatGptUrl = Configuration.Settings.Tools.ChatGptUrl.Contains("api.openai.com", StringComparison.OrdinalIgnoreCase);
             if (isOfficialChatGptUrl &&
                 (chatGptModel.EndsWith("-pro", StringComparison.OrdinalIgnoreCase) ||
-                 chatGptModel.StartsWith("gpt-oss", StringComparison.OrdinalIgnoreCase)))
+                 chatGptModel.StartsWith("gpt-oss", StringComparison.OrdinalIgnoreCase) ||
+                 ChatGptTranslate.RetiredModels.Contains(chatGptModel)))
             {
                 Configuration.Settings.Tools.ChatGptModel = ChatGptTranslate.DefaultModel;
             }
@@ -2359,6 +2463,33 @@ public partial class AutoTranslateViewModel : ObservableObject
             return;
         }
 
+        if (engineType == typeof(OpenAiCompatibleAdvancedTranslate))
+        {
+            // Url, key and model as for the regular OpenAI Compatible engine above.
+            LlamaCppAdvancedButtonIsVisible = true;
+
+            if (string.IsNullOrEmpty(Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedUrl))
+            {
+                Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedUrl = OpenAiCompatibleTranslate.DefaultUrl;
+            }
+
+            FillUrls(new List<string>
+            {
+                Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedUrl.TrimEnd('/'),
+                "http://localhost:8000/v1/chat/completions",
+                "http://localhost:1234/v1/chat/completions",
+            }.Distinct().ToList());
+
+            ApiKeyText = Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedApiKey;
+            ApiKeyIsVisible = true;
+
+            ModelIsVisible = true;
+            ModelBrowseIsVisible = true;
+            ModelText = Se.Settings.AutoTranslate.OpenAiCompatibleAdvancedModel;
+
+            return;
+        }
+
         if (engineType == typeof(LmStudioTranslate))
         {
             if (string.IsNullOrEmpty(Configuration.Settings.Tools.LmStudioApiUrl))
@@ -2370,6 +2501,10 @@ public partial class AutoTranslateViewModel : ObservableObject
             {
                 Configuration.Settings.Tools.LmStudioApiUrl.TrimEnd('/'),
             });
+
+            // Optional: only a server set up to ask for a key needs one.
+            ApiKeyText = Configuration.Settings.Tools.LmStudioApiKey;
+            ApiKeyIsVisible = true;
 
             // LM Studio serves whatever model is loaded - free-text field, may be left empty.
             ModelIsVisible = true;
@@ -2393,6 +2528,9 @@ public partial class AutoTranslateViewModel : ObservableObject
             {
                 Se.Settings.AutoTranslate.LmStudioAdvancedUrl.TrimEnd('/'),
             });
+
+            ApiKeyText = Se.Settings.AutoTranslate.LmStudioAdvancedApiKey;
+            ApiKeyIsVisible = true;
 
             // Empty model = whatever model LM Studio has loaded.
             ModelIsVisible = true;
@@ -2428,6 +2566,10 @@ public partial class AutoTranslateViewModel : ObservableObject
                     Se.Settings.AutoTranslate.LlamaCppApiUrl.TrimEnd('/'),
                 });
 
+                // For a llama-server started with --api-key; the local one below takes no key.
+                ApiKeyText = Se.Settings.AutoTranslate.LlamaCppApiKey;
+                ApiKeyIsVisible = true;
+
                 return;
             }
 
@@ -2460,6 +2602,9 @@ public partial class AutoTranslateViewModel : ObservableObject
                 Se.Settings.AutoTranslate.OllamaUrl.TrimEnd('/'),
             });
 
+            ApiKeyText = Se.Settings.AutoTranslate.OllamaApiKey;
+            ApiKeyIsVisible = true;
+
             _apiModels = Se.Settings.AutoTranslate.OllamaModels.Split(',').ToList();
             ModelIsVisible = true;
             ModelText = Se.Settings.AutoTranslate.OllamaModel;
@@ -2481,6 +2626,9 @@ public partial class AutoTranslateViewModel : ObservableObject
             {
                 Se.Settings.AutoTranslate.OllamaAdvancedUrl.TrimEnd('/'),
             });
+
+            ApiKeyText = Se.Settings.AutoTranslate.OllamaAdvancedApiKey;
+            ApiKeyIsVisible = true;
 
             // Same installed-model list as the classic Ollama engine - only the endpoint differs.
             _apiModels = Se.Settings.AutoTranslate.OllamaModels.Split(',').ToList();

@@ -230,6 +230,11 @@ public class SeGeneral
     /// </summary>
     public bool TitleBarFullFileName { get; set; }
     public bool UndockVideoControls { get; set; }
+
+    /// <summary>
+    /// What was undocked when <see cref="UndockVideoControls"/> is set: Both, VideoOnly or WaveformOnly (#17218).
+    /// </summary>
+    public string UndockMode { get; set; } = "Both";
     public List<SeWindowPosition> WindowPositions { get; set; } = new List<SeWindowPosition>();
     public bool AutoSave { get; set; }
     public bool CheckSubtitleFileChangedOutside { get; set; }
@@ -276,6 +281,9 @@ public class SeGeneral
     public MsOrFramesValue GapRangeMin { get; set; } = new() { Milliseconds = 120, Frames = 3 };
     public MsOrFramesValue GapRangeMax { get; set; } = new() { Milliseconds = 480, Frames = 12 };
     public string ErrorColor { get; set; }
+
+    /// <summary>Show why a tinted grid cell is an error when the mouse hovers over it (#17188).</summary>
+    public bool ShowErrorDetailsOnHover { get; set; }
     public bool ColorCustomErrorRules { get; set; }
     public List<SeCustomErrorRule> CustomErrorRules { get; set; } = new();
 
@@ -320,6 +328,12 @@ public class SeGeneral
     /// workflows that have to deliver a separate forced file need it.
     /// </summary>
     public bool ShowColumnForced { get; set; }
+
+    /// <summary>
+    /// The original image of each line after OCR (#17066), like the OCR window's image column.
+    /// Only shown while the image source of the last OCR session is still kept; on by default.
+    /// </summary>
+    public bool ShowColumnOcrImage { get; set; }
 
     // Subtitle grid column widths (pixels) keyed by column key (DataGridColumn.Tag),
     // snapshotted on exit and restored on startup. The stretchy Text/OriginalText
@@ -459,6 +473,7 @@ public class SeGeneral
         ColorTimeCodeOverlap = true;
         ColorGapTooShort = true;
         ErrorColor = Color.FromArgb(50, 255, 0, 0).FromColorToHex();
+        ShowErrorDetailsOnHover = true;
         ColorCustomErrorRules = true;
 
         FfmpegPath = string.Empty;
@@ -475,6 +490,7 @@ public class SeGeneral
         ShowColumnGap = false;
         ShowColumnDuration = true;
         ShowColumnTeletext = true;
+        ShowColumnOcrImage = true;
         TeletextAlignmentPreview = true;
     }
 

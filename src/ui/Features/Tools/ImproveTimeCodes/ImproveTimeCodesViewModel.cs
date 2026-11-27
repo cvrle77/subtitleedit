@@ -77,6 +77,7 @@ public partial class ImproveTimeCodesViewModel : ObservableObject, IDisposable
     private readonly List<SubtitleLineViewModel> _originalSubtitles = new();
     private readonly List<SubtitleLineViewModel> _alignedSubtitles = new();
     private string _videoFileName = string.Empty;
+    private (string FileName, double OffsetSeconds)? _frameOffset;
     private int _audioTrackNumber = -1;
     private string? _languageCode;
     private bool _isSpeechToTextLanguage;
@@ -291,6 +292,23 @@ public partial class ImproveTimeCodesViewModel : ObservableObject, IDisposable
             av.WavePeaks = peaks;
             av.InvalidateVisual();
         }
+    }
+
+    /// <summary>The video's first frame time - frames are snapped to a grid starting there (#17149).</summary>
+    private double GetFrameOffsetSeconds()
+    {
+        if (string.IsNullOrEmpty(_videoFileName))
+        {
+            return 0;
+        }
+
+        if (_frameOffset is not { } cached || cached.FileName != _videoFileName)
+        {
+            cached = (_videoFileName, WaveFileExtractor.GetTimelineOffsetMilliseconds(_videoFileName) / 1000.0);
+            _frameOffset = cached;
+        }
+
+        return cached.OffsetSeconds;
     }
 
     private void ResetAligned()
@@ -753,7 +771,7 @@ public partial class ImproveTimeCodesViewModel : ObservableObject, IDisposable
         SubtitleRetimer.Settle(original, placements, MinGapSeconds);
         if (Se.Settings.General.UseFrameMode)
         {
-            SubtitleRetimer.SnapToFrames(original, placements, Se.Settings.General.CurrentFrameRate, MinGapSeconds);
+            SubtitleRetimer.SnapToFrames(original, placements, Se.Settings.General.CurrentFrameRate, MinGapSeconds, GetFrameOffsetSeconds());
         }
 
         _placed = placements;
@@ -1132,9 +1150,11 @@ public partial class ImproveTimeCodesViewModel : ObservableObject, IDisposable
     {
         // 16 kHz mono PCM - what every CTC aligner expects. "aresample=async=1:first_pts=0" keeps
         // gaps in the audio timestamps as silence, or the aligned times after a gap come out early (#15385).
+        // The pad puts the audio on the player's timeline, where the subtitle times are (#16966).
         var map = SpeechToTextViewModel.BuildAudioMapParameter(_videoFileName, _audioTrackNumber, _videoFileName);
+        var pad = WaveFileExtractor.GetTimelinePadFilter(_videoFileName);
         var arguments =
-            $"-hide_banner -nostats -loglevel error -y -i \"{_videoFileName}\" -vn {map} -af aresample=async=1:first_pts=0 -ar 16000 -ac 1 -acodec pcm_s16le \"{audioFileName}\"";
+            $"-hide_banner -nostats -loglevel error -y -i \"{_videoFileName}\" -vn {map} -af \"aresample=async=1:first_pts=0{pad}\" -ar 16000 -ac 1 -acodec pcm_s16le \"{audioFileName}\"";
 
         var (exitCode, _) = await RunProcessAsync(GetFfmpegPath(), arguments, cancellationToken);
         return exitCode == 0 && File.Exists(audioFileName);

@@ -3,6 +3,191 @@ Subtitle Edit Changelog
 
 -----------------------------------------------------------------------------------------------------
 
+v5.5.0-beta15 (27th of November 2026)
+
+* Video menu: undock video only or waveform only - thx v2901061-bit
+* Grid: hover a tinted cell to see why it is flagged - thx raducufediuc-blip
+* Timeline tracks: own bar color and font size settings - thx hisui3393
+* Point sync: mark synced lines, and leave out the original's display-only rows - thx fraternl
+* Auto-translate: Hy-MT3 replaces Hy-MT2 in llama.cpp translate models - thx Oplay66
+* Unknown subtitle import: more report, table, RTF, JSON and XML layouts recognized
+* PAC: Spanish all-caps no longer detected as Greek, and save with the right code page - thx enricvp75
+* Grid column widths are kept when the layout is rebuilt; retry an empty audio track list - thx v2901061-bit
+* Crisp ASR: warn when the Linux CUDA build falls back to CPU - thx Varnyth
+* Piper: newer voices (e.g. Urdu) download again - thx arifsidiqi52-hash
+* Waveform: font fallback per character run fixes boxes for CJK Extension B - thx sojey
+* Paste and auto-break: no spaces when joining CJK/Thai lines
+* Toggle buttons: checked icon contrast across themes - thx pdjdev
+* Adobe Encore export: count line breaks correctly - thx unsafePtr
+* Settings: OK after Apply keeps the detected FFmpeg path
+* Advanced TTS settings open faster (ffmpeg rubberband probe cached)
+* Update whisper.cpp to v1.9.6
+* Update German translation - thx FunkyKnilch
+* Update Italian translation - thx bovirus
+* Update Japanese translation - thx hisui3393
+* Update Korean translation - thx 12si27
+* Update Ukrainian translation - thx Oleghishak
+
+-----------------------------------------------------------------------------------------------------
+
+v5.5.0-beta14 (25th of November 2026)
+
+* Auto-translate: editable post-processing dictionaries (39 bundled), with suggestions shown beside the engine draft
+* Auto-translate "Keep line breaks": repair line counts and break with the target language's rules (incl. CJK)
+* Paste: text wrapped by its source (e.g. PDF) is joined and auto-broken - thx swiatgluchych-poland
+* Word lists: edit the do-not-break-after list
+* Waveform: own color for original subtitle text - thx bichitoxxx
+* Waveform: Ctrl/Cmd+click on a line toggles it in the selection - thx bichitoxxx
+* Copy text from original shortcut now also works on reference-only rows - thx fraternl
+* Settings import: Apply keeps the imported panel layout - thx FunkyKnilch/Golden007-prog
+* About window: aurora backdrop behind frosted glass
+* Plugins: send the original subtitle in request.json
+* mpv: fix fullscreen losing the video (mpv Metal)
+* mpv OpenGL: recover when the video control never initializes
+* Fluent 2: draw one field border on time code and seconds up/downs
+* Faster subtitle file reading
+* SubRip/CSV: keep valid cues around malformed timing rows
+* Fix loading malformed TTML and YouTube timed text + Nuendo CSV crash after a malformed row
+* Update llama.cpp to b12675 and CrispEmbed to v0.17.21
+* Update Japanese translation - thx hisui3393
+
+-----------------------------------------------------------------------------------------------------
+
+v5.5.0-beta13 (24th of November 2026)
+
+* Update to Avalonia 12.2 with the Fluent 2 theme, full-row selection highlight in the grid
+* Color button: color only the selected text - thx christoph-9
+* Image export: add "Custom resolution..." - thx pepelugil
+* Beautify/snap to frames: count frames from the video's start time - thx Tenespirited
+* Faster startup and faster file opening (SubRip/ASSA/WebVTT/SSA/SAMI/sbv/JSON parsed once, .ttml/.dfxp detected first)
+* Final Cut Pro Xml Name: fix very slow loading of large files
+* Text box: bare Delete/Backspace always edit text - thx kadrimarzouki
+* Merge with line below: keep end time when original non-matching rows are shown - thx bichitoxxx
+* Syntax coloring: color gap too short/in range on Show/Hide cells when the Gap column is hidden - thx christoph-9
+* Status bar video offset button: only shown with a video loaded when no offset is set - thx accessallareas
+* Split subtitle: ask before overwriting files + always produce the requested number of parts
+* Adjust duration: negative seconds now shorten overlapping lines, fixed minimum is 0
+* Merge short lines: keep the later end time
+* Point sync: a point on a line with the same start time replaces the existing point
+* Import time codes: ignore display-only reference rows
+* ChatGPT batch translate: send cue text unescaped + accept fenced JSON replies
+* Remove burned-in subtitles: ask for the output file name on Start
+* Remove burned-in subtitles: updated ProPainter on macOS with live progress
+* PaddleOCR: don't remove temp folders of downloads running in another window
+* Update ffmpeg to 9.1 and CrispEmbed to v0.17.20
+* Update German translation - thx FunkyKnilch
+* Update Italian translation - thx bovirus
+* Update Japanese translation - thx hisui3393
+* Update Korean translation - thx 12si27
+* Update Turkish translation - thx bilimiyorum
+
+-----------------------------------------------------------------------------------------------------
+
+v5.5.0-beta12 (22nd of November 2026)
+
+* Import time codes: read Blu-ray sup, VobSub, mkv/mp4/ts tracks and binary formats again - thx martinluponda
+* New shortcut: play the end of the selected subtitle (duration set on the shortcut) - thx reiureiu
+* Setting to always show the video offset button in the status bar - thx accessallareas
+* Batch convert: change casing only for lines with given actors or styles - thx anmv-dev
+* DCinema text export: write Hposition for left/right aligned text - thx manousiakisd
+* Waveform: re-extract audio when "front center channel only" changes - thx willian-as
+* Speech to text: use the transcript language for the file name suffix - thx Bug-Cache
+* Edit box: drop stale selection after a command replaces the text - thx kadrimarzouki
+* Remove burned-in subtitles: choose MI-GAN or ProPainter in the removal method dropdown
+* Remove burned-in subtitles: faster Metal ProPainter on macOS
+* ChatGPT auto-translate: keep translations on their original cues when batching
+* Crisp ASR Qwen3: add Rumble-2-Flash
+* Zonos TTS (Crisp ASR): switch to ZONOS3-Mini (better and much faster)
+* Update Crisp ASR to v0.8.55 and audio.cpp to v0.9.6
+* Dutch OCR: fix joined "ken haar" - thx fraternl
+* PaddleOCR: clean up download temp folders on every exit path
+* Update German translation - thx FunkyKnilch
+* Update Japanese translation - thx hisui3393
+* Update Turkish translation - thx bilimiyorum
+
+-----------------------------------------------------------------------------------------------------
+
+v5.5.0-beta11 (20th of November 2026)
+
+* Show OCR source images in the main window after OCR - thx ChristianD-Hahn
+* Burn-in output settings: file name suffix (also used by Embedded subtitles edit and Cut video) - thx korjen03
+* Optional "Adjust all times" toolbar button - thx fraternl
+* Point sync via other subtitle: keep synced lines marked - thx MoBit65
+* Batch convert: delete lines by ASSA/SSA style - thx rojaljelly
+* Batch convert: faster loading (parallel parsing, faster unknown-file detection)
+* New format: Unknown 108 (tab separated two-row time code list), also read from Word .doc/.docx
+* Unknown format importer: read Word .doc/.docx files + five fixes for txt/csv/json
+* Remove burned-in subtitles: native ProPainter on Apple Silicon and Windows x64
+* Remove burned-in subtitles: "Expand into dark edges" option for a tighter mask
+* Auto-translate: llama.cpp Hy-MT2 30B-A3B model
+* Auto-translate: refresh online model lists (fixes NVIDIA retired models)
+* Auto-translate: OCR models no longer listed as llama.cpp translate models
+* llama.cpp advanced translate: split a merged row back instead of shifting lines
+* Order llama.cpp translate, Crisp ASR, CrispEmbed OCR and voice-cloning engines by quality
+* Update German translation - thx FunkyKnilch
+* Update Italian translation - thx bovirus
+* Update Japanese translation - thx hisui3393
+
+-----------------------------------------------------------------------------------------------------
+
+v5.5.0-beta10 (19th of November 2026)
+
+* Video player: optional "Cycle video flip" button + shortcut (mpv) - thx Cotae88
+* Set video offset: "From video" reads the start time code stored in the video - thx accessallareas
+* Open video from URL: show "Loading online video..." until the stream is playable - thx GitGianluc
+* YouTube Timed Text (YTT): name pens - thx VisibleReality/muaz978
+* Image based edit, Move captions: "Align by" option, text baseline by default - thx Lukewarm1141/caioocesar
+* nOCR: learn 24 hand-labeled glyphs, heavy/thin ł, detached ogonek
+* Auto-translate: llama.cpp PLaMo 3 Translate 8B and 2B models
+* Auto-translate: a local llama.cpp model's prompt/sampling no longer leaks into other engines - thx Makar8000
+* Advanced translate: a temperature in the extra request JSON runs warmer on a retry
+* Advanced translate: a repeated line fills one history pair
+* Generate with AI: use llama.cpp's external server when set, use the Extra request JSON - thx Makar8000
+* Update Italian translation - thx bovirus
+* Update Japanese translation - thx hisui3393
+* Update Korean translation - thx 12si27
+
+-----------------------------------------------------------------------------------------------------
+
+v5.5.0-beta9 (18th of November 2026)
+
+* Open video from URL: give yt-dlp ffmpeg so streams merge, mode cards disabled until a URL is entered - thx GitGianluc
+* Video player: follow the player's timeline for files with a start time - thx Tenespirited
+* mpv preview: never write zero-length ASS lines (first subtitle not shown) - thx bereld
+* Burn-in: audio "copy" falls back to AAC when the container can't play the source codec - thx bichitoxxx
+* nOCR: steep italics, composed Polish/Czech letters, touching pairs
+* nOCR: keep a bold "ï" whole and learn ï and œ - thx Codling
+* Fix common OCR errors: don't strip native accented letters (Czech, Polish, Hungarian...) - thx radektuma
+* iTT/TTML: keep a color set on the <p> element - thx El-Has
+* Encoding detection: Arabic-script letters pick Windows-1256 in short files - thx JalalLucky
+* Speech to text: Parakeet Ultra is now the default Crisp ASR Parakeet model
+* Auto-translate: new "OpenAI Compatible (advanced)" engine for any chat-completions endpoint (Auto-translate, Batch convert, seconv) - thx emsb8888-prog/Makar8000
+* Batch convert: the typed translate URL is used and saved for every engine, URL box for Ollama - thx Makar8000
+* Batch convert: model box and Browse for the LM Studio engine - thx Makar8000
+* Batch convert: an emptied LibreTranslate API key box clears the saved key - thx Makar8000
+* Pickers show "No matches"; list windows focus the list, Enter goes to the row
+* Dialog lists: Delete key, file drop, font picker button
+* Update German translation - thx FunkyKnilch
+* Update Japanese translation - thx hisui3393
+
+-----------------------------------------------------------------------------------------------------
+
+v5.5.0-beta8 (17th of November 2026)
+
+* UI consistency: sentence case, initial focus off OK buttons, clear buttons in filter boxes, delete prompts honor "Prompt before delete"
+* Auto-translate: API key field for llama.cpp, Ollama and LM Studio (incl. advanced) - thx Makar8000
+* Auto-translate: OpenAI Compatible API works without an API key - thx Makar8000
+* Improve time codes: snap only the re-timed side to shot changes
+* Improve time codes: mention Shift+F7 / Shift+F8 in the to-check hint - thx Uer9-create
+* Installer: fix invalid chars in Russian/Finnish changelog shortcut name - thx Diaskhan
+* Update Tesseract (Windows) to 5.5.4
+* Update CrispASR to v0.8.54
+* Update CrispEmbed to v0.17.19
+* Update German translation - thx FunkyKnilch
+* Update Japanese translation - thx hisui3393
+
+-----------------------------------------------------------------------------------------------------
+
 v5.5.0-beta7 (16th of November 2026)
 
 * Text to speech: KugelAudio voice cloning from a reference clip
@@ -30,6 +215,7 @@ v5.5.0-beta7 (16th of November 2026)
 * Update Korean translation - thx 12si27
 
 -----------------------------------------------------------------------------------------------------
+
 v5.5.0-beta6 (14th of November 2026)
 
 * Fix common errors: sort the fixes by line number - thx radektuma
@@ -49,6 +235,7 @@ v5.5.0-beta6 (14th of November 2026)
 * Update Japanese translation - thx hisui3393
 
 -----------------------------------------------------------------------------------------------------
+
 v5.5.0-beta5 (13th of November 2026)
 
 * Layout 14: quality control layout with QC panel and tag chips
@@ -81,6 +268,7 @@ v5.5.0-beta5 (13th of November 2026)
 * Update Korean translation - thx 12si27
 
 -----------------------------------------------------------------------------------------------------
+
 v5.5.0-beta4 (11th of November 2026)
 
 * Add Qwen3-ForcedAligner-Ultra as a forced aligner option
@@ -103,6 +291,7 @@ v5.5.0-beta4 (11th of November 2026)
 * Update Swedish translation - thx Manavagg2003
 
 -----------------------------------------------------------------------------------------------------
+
 v5.5.0-beta3 (10th of November 2026)
 
 * Option to preset the save encoding on open to a chosen UTF-8 variant now also works for UTF-8 files - thx darnn
@@ -122,6 +311,7 @@ v5.5.0-beta3 (10th of November 2026)
 * Update Russian translation - thx Manavagg2003
 
 -----------------------------------------------------------------------------------------------------
+
 v5.5.0-beta2 (9th of November 2026)
 
 * Waveform: "Edit original subtitle timing" toggle edits the original subtitle's timing in any layout - thx hisui3393

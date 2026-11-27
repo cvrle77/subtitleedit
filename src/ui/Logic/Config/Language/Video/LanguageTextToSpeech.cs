@@ -203,6 +203,8 @@ public class LanguageTextToSpeech
     public string Qwen3TtsSettings { get; set; }
     public string KokoroTtsSettings { get; set; }
     public string ChatterboxTtsSettings { get; set; }
+    public string ReferenceLanguage { get; set; }
+    public string ReferenceLanguageHint { get; set; }
     public string PiperSettings { get; set; }
     public string VoiceInstruction { get; set; }
     public string VoiceInstructionHint { get; set; }
@@ -298,7 +300,7 @@ public class LanguageTextToSpeech
         XRequiresModelsSizeYDownload = "\"{0}\" requires models ({1}).\n\nDownload models?";
         RequiresXDownloadAndUse = "\"Text to speech\" requires {0}.\n\nDownload and use {0}?";
         RequiresXSelectBuild = "\"Text to speech\" requires {0}.\n\nSelect a build to download:";
-        ZonosRequiresModels = "\"Zonos TTS (CrispASR)\" requires the Zonos transformer + DAC codec (~1.8 GB).\n\nDownload models?";
+        ZonosRequiresModels = "\"Zonos TTS (CrispASR)\" requires the ZONOS3-Mini model, codec and preset voices (~1.1 GB).\n\nDownload models?";
         CosyVoiceXRequiresModels = "\"CosyVoice3 (CrispASR)\" ({0}) requires LLM + flow + hift + s3tok + campplus + voice-bank GGUFs (all sized into the total above).\n\nDownload models?";
         AllTalkRequiresServer = "\"AllTalk\" text to speech requires a running local AllTalk web server.\n\nRead more?";
         EdgeTtsRequiresCli = "\"EdgeTts\" text to speech requires the edge-tts CLI tool.\n\nInstall with: pipx install edge-tts\n(or pip install edge-tts)\n\nRead more?";
@@ -521,6 +523,8 @@ public class LanguageTextToSpeech
         Qwen3TtsSettings = "Qwen3 TTS settings";
         KokoroTtsSettings = "Kokoro TTS settings";
         ChatterboxTtsSettings = "Chatterbox TTS settings";
+        ReferenceLanguage = "Reference language";
+        ReferenceLanguageHint = "Language spoken in imported reference WAVs (for cross-lingual cloning).";
         PiperSettings = "Piper settings";
         VoiceInstruction = "Voice design";
         VoiceInstructionHint = "Optional - e.g. \"Speak in a calm and friendly tone\"";

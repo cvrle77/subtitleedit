@@ -503,10 +503,6 @@ public partial class TextToSpeechViewModel : ObservableObject
                 Se.Settings.Video.TextToSpeech.ChatterboxCrispAsrLanguage = SelectedLanguage?.Name ?? string.Empty;
             }
         }
-        else if (SelectedEngine is ZonosTtsCrispAsr)
-        {
-            Se.Settings.Video.TextToSpeech.ZonosTtsCrispAsrLanguage = SelectedLanguage?.Name ?? string.Empty;
-        }
         else if (SelectedEngine is SupertonicCrispAsr)
         {
             Se.Settings.Video.TextToSpeech.SupertonicCrispAsrLanguage = SelectedLanguage?.Name ?? string.Empty;
@@ -1291,7 +1287,6 @@ public partial class TextToSpeechViewModel : ObservableObject
         CosyVoice3CrispAsr => Se.Settings.Video.TextToSpeech.CosyVoice3CrispAsrLanguage,
         Qwen3TtsCrispAsr => Se.Settings.Video.TextToSpeech.Qwen3TtsCrispAsrLanguage,
         ChatterboxTtsCpp => Se.Settings.Video.TextToSpeech.ChatterboxCrispAsrLanguage,
-        ZonosTtsCrispAsr => Se.Settings.Video.TextToSpeech.ZonosTtsCrispAsrLanguage,
         SupertonicCrispAsr => Se.Settings.Video.TextToSpeech.SupertonicCrispAsrLanguage,
         FireRedTts3AudioCpp => Se.Settings.Video.TextToSpeech.FireRedTts3AudioCppLanguage,
         ElevenLabs => Se.Settings.Video.TextToSpeech.ElevenLabsLanguage,
@@ -3141,7 +3136,8 @@ public partial class TextToSpeechViewModel : ObservableObject
             WavePeakData2? peaks;
             using (var waveFile = new WavePeakGenerator2(tempWaveFileName))
             {
-                peaks = waveFile.GeneratePeaks(0, peakWaveFileName);
+                // Cached as the main window's waveform, so on its timeline (#16966).
+                peaks = waveFile.GeneratePeaks(WaveFileExtractor.GetTimelineOffsetMilliseconds(videoFileName), peakWaveFileName);
             }
 
             if (peaks != null)
@@ -5249,7 +5245,10 @@ public partial class TextToSpeechViewModel : ObservableObject
 
         var doVad = Se.Settings.Video.TextToSpeech.VadSilenceCompressionEnabled;
         var vadMaxSilence = Se.Settings.Video.TextToSpeech.VadMaxSilenceSeconds;
-        var doHighQualityStretch = Se.Settings.Video.TextToSpeech.HighQualityTimeStretchEnabled;
+        // Without librubberband in ffmpeg every high-quality stretch fails and is redone with
+        // atempo - two ffmpeg runs per line - so check the (cached) filter list once instead.
+        var doHighQualityStretch = Se.Settings.Video.TextToSpeech.HighQualityTimeStretchEnabled &&
+                                   await FfmpegGenerator.IsRubberbandAvailableAsync();
 
         // Generous per-ffmpeg-call bound: each call processes a single subtitle's audio (seconds
         // long), so minutes means ffmpeg is wedged - kill it and surface an error instead of
@@ -5964,10 +5963,6 @@ public partial class TextToSpeechViewModel : ObservableObject
                                         ?? Languages.FirstOrDefault(),
                     ChatterboxTtsCpp => Languages.FirstOrDefault(l => l.Name == Se.Settings.Video.TextToSpeech.ChatterboxCrispAsrLanguage)
                                         ?? Languages.FirstOrDefault(),
-                    // Zonos leads with English (US) rather than "Auto" (the backend cannot
-                    // detect a language), so the first-entry fallback is the backend default.
-                    ZonosTtsCrispAsr => Languages.FirstOrDefault(l => l.Name == Se.Settings.Video.TextToSpeech.ZonosTtsCrispAsrLanguage)
-                                        ?? Languages.FirstOrDefault(),
                     // Supertonic leads with English too: it cannot detect a language, and English
                     // is the backend's own default.
                     SupertonicCrispAsr => Languages.FirstOrDefault(l => l.Name == Se.Settings.Video.TextToSpeech.SupertonicCrispAsrLanguage)
@@ -6222,8 +6217,8 @@ public partial class TextToSpeechViewModel : ObservableObject
             }
             else if (SelectedEngine is ZonosTtsCrispAsr)
             {
-                // Minimal engine: single fixed quant (no model dropdown) and no settings
-                // dialog. Show only the model-download button so the user can fetch the GGUFs.
+                // Minimal engine: one fixed model set (no model dropdown) and no settings
+                // dialog. Show only the model-download button so the user can fetch the files.
                 IsModelDownloadVisible = true;
             }
             else if (SelectedEngine is KugelAudioAudioCpp)

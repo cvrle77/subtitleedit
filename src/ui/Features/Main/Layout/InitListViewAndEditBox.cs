@@ -58,6 +58,11 @@ public static partial class InitListViewAndEditBox
     {
         mainPage.DataContext = vm;
 
+        // The widths were only stored on exit, so every rebuild (Options/OK, layout switch,
+        // re-dock) restored the widths of the last session and dropped the ones the user had
+        // dragged since (#17217). Carry the outgoing grid's widths over to the new one.
+        SaveSubtitleGridColumnWidths(vm.SubtitleGridColumnManager);
+
         // Unhook events from the old SubtitleGrid if it exists
         if (vm.SubtitleGrid != null)
         {
@@ -270,11 +275,7 @@ public static partial class InitListViewAndEditBox
             HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
             CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
             {
-                var border = new Border
-                {
-                    Padding = new Thickness(4, 2),
-                    [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(nameof(SubtitleLineViewModel.StartTimeBackgroundBrush)),
-                };
+                var border = MakeErrorCell(nameof(SubtitleLineViewModel.StartTimeBackgroundBrush), SubtitleGridErrorCell.StartTime);
                 var textBlock = new TextBlock
                 {
                     VerticalAlignment = VerticalAlignment.Center,
@@ -301,11 +302,7 @@ public static partial class InitListViewAndEditBox
             HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
             CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
             {
-                var border = new Border
-                {
-                    Padding = new Thickness(4, 2),
-                    [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(nameof(SubtitleLineViewModel.EndTimeBackgroundBrush)),
-                };
+                var border = MakeErrorCell(nameof(SubtitleLineViewModel.EndTimeBackgroundBrush), SubtitleGridErrorCell.EndTime);
                 var textBlock = new TextBlock
                 {
                     VerticalAlignment = VerticalAlignment.Center,
@@ -334,11 +331,7 @@ public static partial class InitListViewAndEditBox
             HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
             CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
             {
-                var border = new Border
-                {
-                    Padding = new Thickness(4, 2),
-                    [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(nameof(SubtitleLineViewModel.DurationBackgroundBrush))
-                };
+                var border = MakeErrorCell(nameof(SubtitleLineViewModel.DurationBackgroundBrush), SubtitleGridErrorCell.Duration);
 
                 var textBlock = new TextBlock
                 {
@@ -419,6 +412,59 @@ public static partial class InitListViewAndEditBox
             ? TextAlignment.Center
             : TextAlignment.Start;
 
+        // The original image of each line after OCR (#17066), like the OCR window's image column:
+        // decoded fresh per realized row (nothing cached), cropped to the text, on the shared image
+        // preview backdrop so light text on transparency shows on a light grid. Only shown while
+        // the image source of the last OCR session is kept.
+        var ocrImageBackground = ImagePreviewBackground.CreateBrush();
+        var ocrImageColumn = new SeTableViewColumn
+        {
+            Header = Se.Language.Ocr.OcrImage,
+            Tag = SubtitleGridColumnKeys.OcrImage,
+            // Star-sized like the OCR window's image column (#10533): it shares the width with the
+            // Text column instead of pushing it out of a narrow grid next to the video player.
+            Width = new GridLength(1, GridUnitType.Star),
+            MinWidth = 60,
+            CellTheme = UiUtil.TableViewNoPaddingCellTheme,
+            HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
+            CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
+            {
+                var panel = new Panel { Margin = new Thickness(3) };
+
+                // FuncDataTemplate gets null items while the grid swaps its ItemsSource.
+                var bitmap = value == null ? null : vm.GetOcrImage(value);
+                if (bitmap != null)
+                {
+                    panel.Children.Add(new Border
+                    {
+                        HorizontalAlignment = HorizontalAlignment.Left,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        Background = ocrImageBackground,
+                        CornerRadius = new CornerRadius(3),
+                        Padding = new Thickness(3),
+                        Child = new Image
+                        {
+                            Source = bitmap,
+                            Stretch = Stretch.Uniform,
+                            MaxHeight = OcrImageColumnMaxImageHeight,
+                        },
+                    });
+                }
+
+                return panel;
+            }),
+        };
+        columnManager.Add(ocrImageColumn);
+        ocrImageColumn.Bind(SeTableViewColumn.IsVisibleProperty, new MultiBinding
+        {
+            Converter = booleanAndConverter,
+            Bindings =
+            {
+                new Binding(nameof(vm.HasOcrImageSource)) { Source = vm, Mode = BindingMode.OneWay },
+                new Binding(nameof(vm.ShowColumnOcrImage)) { Source = vm, Mode = BindingMode.OneWay },
+            },
+        });
+
         columnManager.Add(new SeTableViewColumn
         {
             Header = Se.Language.General.Text,
@@ -429,11 +475,7 @@ public static partial class InitListViewAndEditBox
             HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
             CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
             {
-                var border = new Border
-                {
-                    Padding = new Thickness(4, 2),
-                    [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(nameof(SubtitleLineViewModel.TextBackgroundBrush))
-                };
+                var border = MakeErrorCell(nameof(SubtitleLineViewModel.TextBackgroundBrush), SubtitleGridErrorCell.Text);
 
                 var textBlock = new TextBlock
                 {
@@ -565,11 +607,7 @@ public static partial class InitListViewAndEditBox
             HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
             CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
             {
-                var border = new Border
-                {
-                    Padding = new Thickness(4, 2),
-                    [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(nameof(SubtitleLineViewModel.GapBackgroundBrush)),
-                };
+                var border = MakeErrorCell(nameof(SubtitleLineViewModel.GapBackgroundBrush), SubtitleGridErrorCell.Gap);
 
                 var textBlock = new TextBlock
                 {
@@ -648,11 +686,7 @@ public static partial class InitListViewAndEditBox
             HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
             CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
             {
-                var border = new Border
-                {
-                    Padding = new Thickness(4, 2),
-                    [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(nameof(SubtitleLineViewModel.CpsBackgroundBrush))
-                };
+                var border = MakeErrorCell(nameof(SubtitleLineViewModel.CpsBackgroundBrush), SubtitleGridErrorCell.Cps);
 
                 var textBlock = new TextBlock
                 {
@@ -681,11 +715,7 @@ public static partial class InitListViewAndEditBox
             HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
             CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
             {
-                var border = new Border
-                {
-                    Padding = new Thickness(4, 2),
-                    [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(nameof(SubtitleLineViewModel.WpmBackgroundBrush))
-                };
+                var border = MakeErrorCell(nameof(SubtitleLineViewModel.WpmBackgroundBrush), SubtitleGridErrorCell.Wpm);
 
                 var textBlock = new TextBlock
                 {
@@ -781,6 +811,20 @@ public static partial class InitListViewAndEditBox
         vm.SubtitleGridContextFlyout = flyout;
 
         flyout.Opening += vm.SubtitleContextOpening;
+
+        // The original image of the line after OCR (#17066), like "Show image" in the OCR window.
+        var showOcrImageMenuItem = new MenuItem
+        {
+            Header = Se.Language.Main.ShowOcrImage,
+            Command = vm.ShowOcrImageCommand,
+            DataContext = vm,
+            Icon = new Icon { Value = IconNames.Image, VerticalAlignment = VerticalAlignment.Center },
+        };
+        showOcrImageMenuItem.Bind(Visual.IsVisibleProperty, new Binding(nameof(vm.IsShowOcrImageMenuItemVisible)) { Mode = BindingMode.OneWay });
+        flyout.Items.Add(showOcrImageMenuItem);
+        var sepOcrImage = new Separator { DataContext = vm };
+        sepOcrImage.Bind(Visual.IsVisibleProperty, new Binding(nameof(vm.IsShowOcrImageMenuItemVisible)) { Mode = BindingMode.OneWay });
+        flyout.Items.Add(sepOcrImage);
 
         var assaStylesMenuItem = new MenuItem
         {
@@ -1048,6 +1092,21 @@ public static partial class InitListViewAndEditBox
         };
         showForcedMenuItem.Bind(Visual.IsVisibleProperty, new Binding(nameof(vm.IsSubtitleGridFlyoutHeaderVisible)) { Mode = BindingMode.OneWay });
         flyout.Items.Add(showForcedMenuItem);
+
+        var showOcrImageColumnMenuItem = new MenuItem
+        {
+            Header = Se.Language.General.ShowOcrImageColumn,
+            Command = vm.ToggleShowColumnOcrImageCommand,
+            DataContext = vm,
+            Icon = new Icon
+            {
+                Value = IconNames.CheckBold,
+                VerticalAlignment = VerticalAlignment.Center,
+                [!Visual.IsVisibleProperty] = new Binding(nameof(vm.ShowColumnOcrImage)),
+            }
+        };
+        showOcrImageColumnMenuItem.Bind(Visual.IsVisibleProperty, new Binding(nameof(vm.IsShowOcrImageColumnMenuItemVisible)) { Mode = BindingMode.OneWay });
+        flyout.Items.Add(showOcrImageColumnMenuItem);
 
         var showLayerMenuItem = new MenuItem
         {
@@ -1951,6 +2010,11 @@ public static partial class InitListViewAndEditBox
         pasteMenuItem.Command = vm.TextBoxPasteCommand;
         flyoutTextBox.Items.Add(pasteMenuItem);
 
+        // Paste text copied from a PDF without its line breaks, then auto-break (#17137).
+        var pasteAndAutoBreakMenuItem = new MenuItem { Header = Se.Language.General.PasteAndAutoBreak };
+        pasteAndAutoBreakMenuItem.Command = vm.TextBoxPasteAndAutoBreakCommand;
+        flyoutTextBox.Items.Add(pasteAndAutoBreakMenuItem);
+
         flyoutTextBox.Items.Add(new Separator());
 
         // Keep the SE4 order here: "at cursor/video position" first, then "at cursor position".
@@ -2216,7 +2280,7 @@ public static partial class InitListViewAndEditBox
 
         if (Se.Settings.Appearance.TextBoxShowButtonColor)
         {
-            var colorButton = UiUtil.MakeButton(vm.ShowColorPickerCommand, IconNames.Palette, Se.Language.Main.ColorHint);
+            var colorButton = UiUtil.MakeButton(vm.ShowColorPickerOrSelectedTextCommand, IconNames.Palette, Se.Language.Main.ColorHint);
             buttonPanel.Children.Add(colorButton);
         }
 
@@ -2312,6 +2376,39 @@ public static partial class InitListViewAndEditBox
     // Background for a grid cell tinted with the error color. The row's IsSelected goes along
     // so a selected row can show a stronger red - the faint default tint turns gray on top of
     // the selection color, hiding the error on the very line being fixed.
+    /// <summary>
+    /// A cell border tinted by <paramref name="brushProperty"/> that, on hover, explains why it is
+    /// tinted (#17188). The text is built only when the tooltip is about to open - never per row
+    /// bind - and the tooltip is cancelled for clean cells or when the setting is off.
+    /// </summary>
+    internal static Border MakeErrorCell(string brushProperty, SubtitleGridErrorCell cell)
+    {
+        var border = new Border
+        {
+            Padding = new Thickness(4, 2),
+            [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(brushProperty),
+        };
+
+        // A non-null placeholder, or the tooltip service never raises the opening event.
+        ToolTip.SetTip(border, string.Empty);
+        ToolTip.AddToolTipOpeningHandler(border, (_, e) =>
+        {
+            var details = Se.Settings.General.ShowErrorDetailsOnHover && border.DataContext is SubtitleLineViewModel line
+                ? line.GetCellErrorDetails(cell)
+                : string.Empty;
+
+            if (details.Length == 0)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            ToolTip.SetTip(border, details);
+        });
+
+        return border;
+    }
+
     private static MultiBinding MakeErrorCellBackgroundBinding(string brushProperty)
     {
         return new MultiBinding
@@ -2348,11 +2445,7 @@ public static partial class InitListViewAndEditBox
             HeaderTheme = UiUtil.TableViewColumnHeaderTheme,
             CellTemplate = new FuncDataTemplate<SubtitleLineViewModel>((value, nameScope) =>
             {
-                var border = new Border
-                {
-                    Padding = new Thickness(4, 2),
-                    [!Border.BackgroundProperty] = MakeErrorCellBackgroundBinding(brushProperty),
-                };
+                var border = MakeErrorCell(brushProperty, brushProperty == nameof(SubtitleLineViewModel.ShotInBackgroundBrush) ? SubtitleGridErrorCell.ShotIn : SubtitleGridErrorCell.ShotOut);
 
                 border.Child = new TextBlock
                 {
@@ -2407,11 +2500,15 @@ public static partial class InitListViewAndEditBox
         public const string Wpm = "Wpm";
         public const string PixelWidth = "PixelWidth";
         public const string Layer = "Layer";
+        public const string OcrImage = "OcrImage";
     }
 
-    // The stretchy text columns keep filling the window, so their width is never stored.
+    // Same height cap as the OCR window's thumbnails at their default zoom.
+    private const double OcrImageColumnMaxImageHeight = 100;
+
+    // The stretchy text/image columns keep filling the window, so their width is never stored.
     private static bool IsStretchyColumn(string key)
-        => key == SubtitleGridColumnKeys.Text || key == SubtitleGridColumnKeys.OriginalText;
+        => key == SubtitleGridColumnKeys.Text || key == SubtitleGridColumnKeys.OriginalText || key == SubtitleGridColumnKeys.OcrImage;
 
     private static void RestoreSubtitleGridColumnWidths(TableViewColumnManager columnManager)
     {
@@ -2459,7 +2556,7 @@ public static partial class InitListViewAndEditBox
     {
         vm.EditTextBox.ContentControl.RemoveControlFromParent();
 
-        var textBox = MakeSubtitleTextBox();
+        var textBox = MakeSubtitleTextBox(vm.GetDetectedLanguageCode);
         textBox[!TextBox.TextProperty] = new Binding(nameof(vm.SelectedSubtitle) + "." + nameof(SubtitleLineViewModel.Text))
         {
             Mode = BindingMode.TwoWay
@@ -2886,7 +2983,7 @@ public static partial class InitListViewAndEditBox
         return bottom + timeControlsPanel.Margin.Top + timeControlsPanel.Margin.Bottom + EditGridMargin * 2;
     }
 
-    private static TextBox MakeSubtitleTextBox()
+    private static TextBox MakeSubtitleTextBox(Func<string> getLanguageCode)
     {
         var appearance = Se.Settings.Appearance;
 
@@ -2910,12 +3007,17 @@ public static partial class InitListViewAndEditBox
         ScrollViewer.SetAllowAutoHide(textBox, false);
 
         // Pasted text goes straight into the paragraph via the two-way binding, so its line
-        // breaks must be SE's own - see TextBoxPasteNormalizer (#13591).
-        TextBoxPasteNormalizer.NormalizeLineBreaksOnPaste(textBox);
+        // breaks must be SE's own - see TextBoxPasteNormalizer (#13591). Text wrapped by its
+        // source (a PDF) is joined and auto-broken again (#17137).
+        TextBoxPasteNormalizer.NormalizeLineBreaksOnPaste(textBox, getLanguageCode);
 
         // Drag a selection out of one edit box and drop it into the other, or move it within
         // the same box - as SE4's edit boxes allowed (#14534).
         TextBoxTextDragDrop.Attach(textBox);
+
+        // A command replacing the text must not leave the old selection range behind - the
+        // next "surround with" would then only work on that stale part (#17052).
+        TextBoxStaleSelectionGuard.Attach(textBox);
 
         if (appearance.SubtitleTextBoxCenterText)
         {
@@ -2932,7 +3034,8 @@ public static partial class InitListViewAndEditBox
 
     private static Avalonia.Controls.Control MakeTextBoxOriginal(MainViewModel vm)
     {
-        var textBox = MakeSubtitleTextBox();
+        // The original is in its own language - auto-break pasted text with that one (#17137).
+        var textBox = MakeSubtitleTextBox(vm.GetOriginalLanguageCode);
         textBox[!TextBox.TextProperty] = new Binding(nameof(vm.SelectedSubtitle) + "." + nameof(SubtitleLineViewModel.OriginalText))
         {
             Mode = BindingMode.TwoWay
