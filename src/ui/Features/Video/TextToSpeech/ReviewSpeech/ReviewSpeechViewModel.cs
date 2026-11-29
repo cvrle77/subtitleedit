@@ -2027,30 +2027,7 @@ public partial class ReviewSpeechViewModel : ObservableObject
             return false; // at the very start - keep the leading-group toggle
         }
 
-        caret = SnapToWordBoundary(text, caret);
-
-        var tagText = "[" + bare + "]";
-        var before = text.Substring(0, caret).TrimEnd();
-        var after = text.Substring(caret).TrimStart();
-
-        int newCaret;
-        if (before.EndsWith(tagText, StringComparison.OrdinalIgnoreCase))
-        {
-            before = before.Substring(0, before.Length - tagText.Length).TrimEnd();
-            newCaret = before.Length;
-        }
-        else if (after.StartsWith(tagText, StringComparison.OrdinalIgnoreCase))
-        {
-            after = after.Substring(tagText.Length).TrimStart();
-            newCaret = before.Length;
-        }
-        else
-        {
-            before = before.Length == 0 ? tagText : before + " " + tagText;
-            newCaret = before.Length;
-        }
-
-        var newText = before.Length == 0 ? after : after.Length == 0 ? before : before + " " + after;
+        var (newText, newCaret) = ApplyPauseTag(text, caret, "[" + bare + "]");
 
         row.Text = newText;
         EditTextBox.Text = newText;
@@ -2062,6 +2039,45 @@ public partial class ReviewSpeechViewModel : ObservableObject
         EditTextBox.CaretIndex = Math.Clamp(newCaret, 0, newText.Length);
         EditTextBox.Focus();
         return true;
+    }
+
+    /// <summary>
+    /// Inserts or removes a pause tag at the caret while keeping the subtitle's own line breaks.
+    /// The gap around the caret was trimmed with TrimEnd/TrimStart, which ate the newline and made a
+    /// two-line block collapse into one line as soon as a tag was placed at the end of the first.
+    /// </summary>
+    public static (string Text, int Caret) ApplyPauseTag(string text, int caret, string tagText)
+    {
+        caret = SnapToWordBoundary(text, caret);
+        var before = text.Substring(0, caret).TrimEnd(' ', '\t');
+        var after = text.Substring(caret).TrimStart(' ', '\t');
+
+        int newCaret;
+        if (before.EndsWith(tagText, StringComparison.OrdinalIgnoreCase))
+        {
+            before = before.Substring(0, before.Length - tagText.Length).TrimEnd(' ', '\t');
+            newCaret = before.Length;
+        }
+        else if (after.StartsWith(tagText, StringComparison.OrdinalIgnoreCase))
+        {
+            after = after.Substring(tagText.Length).TrimStart(' ', '\t');
+            newCaret = before.Length;
+        }
+        else
+        {
+            before = before.Length == 0 ? tagText : before + " " + tagText;
+            newCaret = before.Length;
+        }
+
+        var newText = after.Length == 0
+            ? before
+            : before.Length == 0
+                ? after
+                : after[0] is '\n' or '\r'
+                    ? before + after
+                    : before + " " + after;
+
+        return (newText, newCaret);
     }
 
     // Moves an in-text insertion point onto the nearest word boundary, and out of any "[...]" tag,
