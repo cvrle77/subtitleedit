@@ -745,7 +745,10 @@ public partial class ReviewSpeechViewModel : ObservableObject
                         nextLine.IsPlaying = true;
                         _playingRow = nextLine;
                         SelectedLine = nextLine;
-                        LineGrid.ScrollIntoView(nextLine);
+                        // The playhead moved on its own here, so the row must take the same smooth
+                        // centring the play commands use - a plain ScrollIntoView left it at the
+                        // bottom edge and the table jumped a whole page at the next row.
+                        TableViewExtras.CenterRowAnimated(LineGrid, nextLine);
                         await PlayAudio(nextLine.StepResult.CurrentFileName);
                     }
                     else
