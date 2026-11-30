@@ -1132,7 +1132,7 @@ public static class TableViewExtras
     {
         Dispatcher.UIThread.Post(() =>
         {
-            var scrollViewer = tableView.GetVisualDescendants().OfType<ScrollViewer>().FirstOrDefault();
+            var scrollViewer = tableView.GetRowsScrollViewer();
             if (scrollViewer == null || scrollViewer.Viewport.Height <= 0)
             {
                 return;
