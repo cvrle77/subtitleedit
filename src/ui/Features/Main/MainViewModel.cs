@@ -12081,7 +12081,16 @@ public partial class MainViewModel :
         try
         {
             SubtitleGrid.SelectedItem = subtitle;
-            SubtitleGrid.ScrollIntoView(subtitle);
+            if (Se.Settings.General.SubtitleGridCenterSelectedRow)
+            {
+                // Same smooth centring the play commands use: a plain ScrollIntoView left the row at
+                // the bottom edge and ignored the "centre selected row" option entirely.
+                TableViewExtras.CenterRowAnimated(SubtitleGrid, subtitle);
+            }
+            else
+            {
+                SubtitleGrid.ScrollIntoView(subtitle);
+            }
         }
         finally
         {
