@@ -45,4 +45,8 @@ public static class Fork
     public static bool WaveformAnchorGlide => Enabled && Se.Settings.Waveform.AnchorGlide;
 
     public static bool MergeStartsLowercaseAfterPeriod => Enabled && Se.Settings.General.MergeStartsLowercaseAfterPeriod;
+
+    public static bool AutoSpeechToTextOnVideoOpen => Enabled && Se.Settings.General.AutoSpeechToTextOnVideoOpen;
+
+    public static bool AutoTextToSpeechOnEnSrtOpen => Enabled && Se.Settings.General.AutoTextToSpeechOnEnSrtOpen;
 }

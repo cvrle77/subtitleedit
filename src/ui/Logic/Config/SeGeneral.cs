@@ -201,6 +201,18 @@ public class SeGeneral
     public bool MergeStartsLowercaseAfterPeriod { get; set; } = true;
 
     /// <summary>
+    /// Fork: opening a video into an empty main window opens the speech-to-text dialog, as if the
+    /// menu command was used.
+    /// </summary>
+    public bool AutoSpeechToTextOnVideoOpen { get; set; }
+
+    /// <summary>
+    /// Fork: loading an "*.en.srt" subtitle next to an already loaded video opens the text-to-speech
+    /// dialog.
+    /// </summary>
+    public bool AutoTextToSpeechOnEnSrtOpen { get; set; }
+
+    /// <summary>
     /// Draw the "end of video" line on the waveform (green while every cue fits inside the video,
     /// red when a cue runs past it). Applies to the main window and the text-to-speech review.
     /// </summary>

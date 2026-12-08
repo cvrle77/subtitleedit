@@ -172,6 +172,11 @@ public partial class SettingsViewModel : ObservableObject
 
     // Fork: merging drops a trailing period and lowercases the next line.
     [ObservableProperty] private bool _mergeStartsLowercaseAfterPeriod;
+
+    // Fork: opening a video / an English subtitle starts the matching dialog.
+    [ObservableProperty] private bool _autoSpeechToTextOnVideoOpen;
+
+    [ObservableProperty] private bool _autoTextToSpeechOnEnSrtOpen;
     [ObservableProperty] private decimal _vadThreshold;
     [ObservableProperty] private decimal _vadMinSpeechSeconds;
     [ObservableProperty] private decimal _vadMinSilenceSeconds;
@@ -996,6 +1001,8 @@ public partial class SettingsViewModel : ObservableObject
         CapitalizeAfterSplit = general.CapitalizeAfterSplit;
         ShowVideoEndLine = general.ShowVideoEndLine;
         MergeStartsLowercaseAfterPeriod = general.MergeStartsLowercaseAfterPeriod;
+        AutoSpeechToTextOnVideoOpen = general.AutoSpeechToTextOnVideoOpen;
+        AutoTextToSpeechOnEnSrtOpen = general.AutoTextToSpeechOnEnSrtOpen;
         VadThreshold = (decimal)general.VadThreshold;
         VadMinSpeechSeconds = (decimal)general.VadMinSpeechSeconds;
         VadMinSilenceSeconds = (decimal)general.VadMinSilenceSeconds;
@@ -1986,6 +1993,8 @@ public partial class SettingsViewModel : ObservableObject
         general.CapitalizeAfterSplit = CapitalizeAfterSplit;
         general.ShowVideoEndLine = ShowVideoEndLine;
         general.MergeStartsLowercaseAfterPeriod = MergeStartsLowercaseAfterPeriod;
+        general.AutoSpeechToTextOnVideoOpen = AutoSpeechToTextOnVideoOpen;
+        general.AutoTextToSpeechOnEnSrtOpen = AutoTextToSpeechOnEnSrtOpen;
         general.VadThreshold = (double)VadThreshold;
         general.VadMinSpeechSeconds = (double)VadMinSpeechSeconds;
         general.VadMinSilenceSeconds = (double)VadMinSilenceSeconds;

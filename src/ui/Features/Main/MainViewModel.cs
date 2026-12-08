@@ -10880,6 +10880,7 @@ public partial class MainViewModel :
         // Default to the open subtitle's own folder (e.g. clicking the empty waveform right
         // after opening an SRT) instead of wherever a video was last picked from - matching
         // the per-open-call folder that PickOpenSubtitleFile already uses.
+        var wasClean = IsEmpty && string.IsNullOrEmpty(_videoFileName);
         var fileName = await _fileHelper.PickOpenVideoFile(Window!, Se.Language.General.OpenVideoFileTitle, lastOpenedFilePath: _subtitleFileName);
         if (!string.IsNullOrEmpty(fileName))
         {
@@ -10897,6 +10898,12 @@ public partial class MainViewModel :
                 {
                     await CommandShowLayout();
                 }
+            }
+
+            // cvrle77: the empty window that just got a video goes straight into speech to text.
+            if (wasClean && Fork.AutoSpeechToTextOnVideoOpen && !string.IsNullOrEmpty(_videoFileName))
+            {
+                await ShowSpeechToTextWhisper();
             }
         }
 
@@ -28404,6 +28411,14 @@ public partial class MainViewModel :
         {
             await SeekVideoToSelectedLineAsync();
         }
+
+        // cvrle77: the English subtitle of the loaded video is the dub source - go straight to TTS.
+        if (Fork.AutoTextToSpeechOnEnSrtOpen &&
+            fileName.EndsWith("en.srt", StringComparison.OrdinalIgnoreCase) &&
+            !string.IsNullOrEmpty(_videoFileName))
+        {
+            await ShowVideoTextToSpeech();
+        }
     }
 
     // Where the video should be opened when a session is restored: the start time of the line the
@@ -40337,6 +40352,7 @@ public partial class MainViewModel :
         var files = e.DataTransfer.TryGetFiles();
         if (files != null)
         {
+            var wasClean = IsEmpty && string.IsNullOrEmpty(_videoFileName);
             Dispatcher.UIThread.Post(async () =>
             {
                 foreach (var file in files)
@@ -40374,6 +40390,11 @@ public partial class MainViewModel :
 
                         await VideoOpenFile(path);
                         await TryLoadAssociatedSubtitle(path);
+                        if (wasClean && Fork.AutoSpeechToTextOnVideoOpen && !string.IsNullOrEmpty(_videoFileName))
+                        {
+                            await ShowSpeechToTextWhisper();
+                            return;
+                        }
                     }
                 }
             });

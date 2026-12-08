@@ -1354,6 +1354,8 @@ public class SettingsPage : UserControl
             MakeCheckboxSetting(Se.Language.Options.Settings.CapitalizeAfterSplit, nameof(_vm.CapitalizeAfterSplit)),
             MakeCheckboxSetting(Se.Language.Options.Settings.ShowVideoEndLine, nameof(_vm.ShowVideoEndLine)),
             MakeCheckboxSetting("Merge lines: drop the period and start the next line in lowercase", nameof(_vm.MergeStartsLowercaseAfterPeriod)),
+            MakeCheckboxSetting("Opening a video into an empty window starts speech to text", nameof(_vm.AutoSpeechToTextOnVideoOpen)),
+            MakeCheckboxSetting("Loading an *.en.srt next to a video starts text to speech", nameof(_vm.AutoTextToSpeechOnEnSrtOpen)),
 
             MakeSeparator(),
             MakeGroupHeader("Waveform centering"),
