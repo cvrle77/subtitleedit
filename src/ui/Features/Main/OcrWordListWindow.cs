@@ -21,7 +21,7 @@ public class OcrWordListWindow : Window
     private readonly TextBox _replace;
     private readonly TextBlock _status;
 
-    public OcrWordListWindow(string find, PixelPoint? screenPoint)
+    public OcrWordListWindow(Window owner, string find, PixelPoint? screenPoint)
     {
         UiUtil.InitializeWindow(this, GetType().Name);
         Title = "Word list";
@@ -30,6 +30,12 @@ public class OcrWordListWindow : Window
         MinWidth = 340;
         WindowStartupLocation = WindowStartupLocation.Manual;
         ShowInTaskbar = false;
+
+        // Placed here, not in Opened: by then the window is already on screen at the default spot.
+        if (screenPoint is { } p)
+        {
+            Position = new PixelPoint(p.X + 8, p.Y + 8);
+        }
 
         _find = new TextBox
         {
@@ -109,11 +115,6 @@ public class OcrWordListWindow : Window
 
         Opened += (_, _) =>
         {
-            if (screenPoint is { } point)
-            {
-                Position = new PixelPoint(point.X + 8, point.Y + 8);
-            }
-
             _find.Focus();
             _find.SelectAll();
         };

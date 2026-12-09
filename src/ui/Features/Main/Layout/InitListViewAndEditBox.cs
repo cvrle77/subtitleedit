@@ -2035,7 +2035,7 @@ public static partial class InitListViewAndEditBox
         menuItemTextBoxSplitAtCursorAndVideoPosition.Command = vm.SplitAtVideoPositionAndTextBoxCursorPositionCommand;
         flyoutTextBox.Items.Add(menuItemTextBoxSplitAtCursorAndVideoPosition);
 
-        var menuItemTextBoxSplitAtCursor = new MenuItem { Header = Se.Language.General.SplitLineAtTextBoxCursorPosition };
+        var menuItemTextBoxSplitAtCursor = new MenuItem { Header = Se.Language.General.SplitLineAtTextBoxCursorPosition, Tag = "TextBoxSplitAtCursor" };
         menuItemTextBoxSplitAtCursor.Command = vm.SplitAtTextBoxCursorPositionCommand;
         flyoutTextBox.Items.Add(menuItemTextBoxSplitAtCursor);
 
@@ -2048,7 +2048,7 @@ public static partial class InitListViewAndEditBox
         if (Fork.OcrWordList)
         {
             flyoutTextBox.Items.Add(new Separator());
-            var menuItemWordList = new MenuItem { Header = "Word list" };
+            var menuItemWordList = new MenuItem { Header = "Word list", Tag = "WordList" };
             menuItemWordList.Command = vm.ShowOcrWordListCommand;
             flyoutTextBox.Items.Add(menuItemWordList);
         }

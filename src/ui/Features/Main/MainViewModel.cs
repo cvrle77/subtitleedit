@@ -13965,7 +13965,7 @@ public partial class MainViewModel :
         }
 
         var selected = (EditTextBox.SelectedText ?? string.Empty).Trim();
-        var dialog = new OcrWordListWindow(selected, TextBoxContextScreenPoint);
+        var dialog = new OcrWordListWindow(Window, selected, TextBoxContextScreenPoint);
         await dialog.ShowDialog(Window);
     }
 
@@ -39582,10 +39582,21 @@ public partial class MainViewModel :
         {
             foreach (var item in minimalFlyout.Items)
             {
-                if (item is Control control && control.Tag?.ToString() != "TextBoxSplitAtVideo")
+                if (item is not Control control)
                 {
-                    control.IsVisible = false;
+                    continue;
                 }
+
+                var tag = control.Tag?.ToString();
+                if (tag is "TextBoxSplitAtVideo" or "TextBoxSplitAtCursor" or "WordList")
+                {
+                    continue;
+                }
+
+                // Pin the item off instead of setting IsVisible: a binding re-showed it on the next
+                // selection change ("Google it" came back whenever a word was selected).
+                control.ClearValue(Visual.IsVisibleProperty);
+                control.IsVisible = false;
             }
         }
 
