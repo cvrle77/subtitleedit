@@ -2045,7 +2045,7 @@ public static partial class InitListViewAndEditBox
         menuItemTextBoxRemoveAllFormatting.Command = vm.TextBoxRemoveAllFormattingCommand;
         flyoutTextBox.Items.Add(menuItemTextBoxRemoveAllFormatting);
 
-        if (Fork.Enabled)
+        if (Fork.OcrWordList)
         {
             flyoutTextBox.Items.Add(new Separator());
             var menuItemWordList = new MenuItem { Header = "Word list" };

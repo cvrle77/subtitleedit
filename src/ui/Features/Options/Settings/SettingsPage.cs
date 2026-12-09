@@ -1356,6 +1356,7 @@ public class SettingsPage : UserControl
             MakeCheckboxSetting("Merge lines: drop the period and start the next line in lowercase", nameof(_vm.MergeStartsLowercaseAfterPeriod)),
             MakeCheckboxSetting("Opening a video into an empty window starts speech to text", nameof(_vm.AutoSpeechToTextOnVideoOpen)),
             MakeCheckboxSetting("Loading an *.en.srt next to a video starts text to speech", nameof(_vm.AutoTextToSpeechOnEnSrtOpen)),
+            MakeCheckboxSetting("Word list in the text box context menu (add to the OCR fix list)", nameof(_vm.OcrWordList)),
 
             MakeSeparator(),
             MakeGroupHeader("Waveform centering"),

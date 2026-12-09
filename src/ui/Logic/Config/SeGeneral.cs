@@ -213,6 +213,12 @@ public class SeGeneral
     public bool AutoTextToSpeechOnEnSrtOpen { get; set; }
 
     /// <summary>
+    /// Fork: "Word list" in the subtitle text box's context menu - a small Find/Replace entry that
+    /// adds the pair to the OCR fix list.
+    /// </summary>
+    public bool OcrWordList { get; set; } = true;
+
+    /// <summary>
     /// Draw the "end of video" line on the waveform (green while every cue fits inside the video,
     /// red when a cue runs past it). Applies to the main window and the text-to-speech review.
     /// </summary>

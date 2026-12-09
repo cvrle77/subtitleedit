@@ -49,4 +49,6 @@ public static class Fork
     public static bool AutoSpeechToTextOnVideoOpen => Enabled && Se.Settings.General.AutoSpeechToTextOnVideoOpen;
 
     public static bool AutoTextToSpeechOnEnSrtOpen => Enabled && Se.Settings.General.AutoTextToSpeechOnEnSrtOpen;
+
+    public static bool OcrWordList => Enabled && Se.Settings.General.OcrWordList;
 }

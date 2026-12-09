@@ -177,6 +177,8 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty] private bool _autoSpeechToTextOnVideoOpen;
 
     [ObservableProperty] private bool _autoTextToSpeechOnEnSrtOpen;
+
+    [ObservableProperty] private bool _ocrWordList;
     [ObservableProperty] private decimal _vadThreshold;
     [ObservableProperty] private decimal _vadMinSpeechSeconds;
     [ObservableProperty] private decimal _vadMinSilenceSeconds;
@@ -1003,6 +1005,7 @@ public partial class SettingsViewModel : ObservableObject
         MergeStartsLowercaseAfterPeriod = general.MergeStartsLowercaseAfterPeriod;
         AutoSpeechToTextOnVideoOpen = general.AutoSpeechToTextOnVideoOpen;
         AutoTextToSpeechOnEnSrtOpen = general.AutoTextToSpeechOnEnSrtOpen;
+        OcrWordList = general.OcrWordList;
         VadThreshold = (decimal)general.VadThreshold;
         VadMinSpeechSeconds = (decimal)general.VadMinSpeechSeconds;
         VadMinSilenceSeconds = (decimal)general.VadMinSilenceSeconds;
@@ -1995,6 +1998,7 @@ public partial class SettingsViewModel : ObservableObject
         general.MergeStartsLowercaseAfterPeriod = MergeStartsLowercaseAfterPeriod;
         general.AutoSpeechToTextOnVideoOpen = AutoSpeechToTextOnVideoOpen;
         general.AutoTextToSpeechOnEnSrtOpen = AutoTextToSpeechOnEnSrtOpen;
+        general.OcrWordList = OcrWordList;
         general.VadThreshold = (double)VadThreshold;
         general.VadMinSpeechSeconds = (double)VadMinSpeechSeconds;
         general.VadMinSilenceSeconds = (double)VadMinSilenceSeconds;
