@@ -13953,6 +13953,22 @@ public partial class MainViewModel :
     }
 
     /// <param name="onlyRows">The rows <paramref name="subtitle"/> was built from, or null for the whole grid.</param>
+    /// <summary>Screen point of the last text-box right-click, so the Word list dialog opens there.</summary>
+    internal Avalonia.PixelPoint? TextBoxContextScreenPoint { get; set; }
+
+    [RelayCommand]
+    private async Task ShowOcrWordList()
+    {
+        if (Window == null)
+        {
+            return;
+        }
+
+        var selected = (EditTextBox.SelectedText ?? string.Empty).Trim();
+        var dialog = new OcrWordListWindow(selected, TextBoxContextScreenPoint);
+        await dialog.ShowDialog(Window);
+    }
+
     private async Task TextToSpeech(Subtitle subtitle, Subtitle? originalSubtitle, ISet<SubtitleLineViewModel>? onlyRows)
     {
         var result = await ShowDialogAsync<TextToSpeechWindow, TextToSpeechViewModel>(vm =>
