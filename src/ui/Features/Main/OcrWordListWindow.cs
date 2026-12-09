@@ -5,15 +5,15 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Nikse.SubtitleEdit.Logic;
-using Nikse.SubtitleEdit.Logic.Config;
 using Nikse.SubtitleEdit.Logic.Media;
 
 namespace Nikse.SubtitleEdit.Features.Main;
 
 /// <summary>
 /// The small Find/Replace entry for the OCR fix list, opened from the subtitle text box's context
-/// menu. It appears at the mouse pointer, Find is already filled with the selected word, Add writes
-/// the pair and stays open for the next one, OK writes and closes.
+/// menu. It appears at the mouse pointer, Find is already filled with the selected word, Replace
+/// with gets the focus, Add writes the pair and stays open for the next one, OK (or Enter) writes
+/// and closes.
 /// </summary>
 public class OcrWordListWindow : Window
 {
@@ -27,7 +27,7 @@ public class OcrWordListWindow : Window
         Title = "Word list";
         SizeToContent = SizeToContent.WidthAndHeight;
         CanResize = false;
-        MinWidth = 340;
+        MinWidth = 300;
         WindowStartupLocation = WindowStartupLocation.Manual;
         ShowInTaskbar = false;
 
@@ -40,24 +40,23 @@ public class OcrWordListWindow : Window
         _find = new TextBox
         {
             Text = find ?? string.Empty,
-            Width = 200,
-            Watermark = "wrong word",
+            Width = 260,
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
 
+        // The label lives in the box as a watermark and disappears as soon as typing starts.
         _replace = new TextBox
         {
-            Width = 200,
-            Watermark = "correct word",
+            Width = 260,
+            Watermark = "Replace with",
             HorizontalAlignment = HorizontalAlignment.Stretch,
         };
 
         _status = new TextBlock
         {
             Text = string.Empty,
-            Foreground = EditorChrome.PanelBrush,
             TextWrapping = TextWrapping.Wrap,
-            MaxWidth = 300,
+            MaxWidth = 280,
         };
 
         var grid = new Grid
@@ -69,34 +68,19 @@ public class OcrWordListWindow : Window
                 new RowDefinition(GridLength.Auto),
                 new RowDefinition(GridLength.Auto),
             },
-            ColumnDefinitions =
-            {
-                new ColumnDefinition(GridLength.Auto),
-                new ColumnDefinition(new GridLength(1, GridUnitType.Star)),
-            },
             Margin = new Thickness(12),
             RowSpacing = 6,
-            ColumnSpacing = 8,
         };
 
-        AddLabel(grid, "Find", 0);
-        grid.Add(_find, 0, 1);
-        AddLabel(grid, "Replace with", 1);
-        grid.Add(_replace, 1, 1);
+        grid.Add(_find, 0, 0);
+        grid.Add(_replace, 1, 0);
         grid.Add(_status, 2, 0);
-        Grid.SetColumnSpan(_status, 2);
 
         var buttonAdd = new Button { Content = "Add" };
         buttonAdd.Click += (_, _) => Write(keepOpen: true);
 
         var buttonOk = new Button { Content = "OK", Classes = { "primary" } };
-        buttonOk.Click += (_, _) =>
-        {
-            if (Write(keepOpen: false))
-            {
-                Close();
-            }
-        };
+        buttonOk.Click += (_, _) => Confirm();
 
         var buttonCancel = new Button { Content = "Cancel" };
         buttonCancel.Click += (_, _) => Close();
@@ -109,24 +93,31 @@ public class OcrWordListWindow : Window
             Children = { buttonAdd, buttonCancel, buttonOk },
         };
         grid.Add(buttons, 3, 0);
-        Grid.SetColumnSpan(buttons, 2);
 
         Content = grid;
 
+        // Enter is OK: after typing the correction the hand stays on the keyboard.
+        _replace.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter)
+            {
+                e.Handled = true;
+                Confirm();
+            }
+        };
+
         Opened += (_, _) =>
         {
-            _find.Focus();
-            _find.SelectAll();
+            _replace.Focus();
         };
     }
 
-    private static void AddLabel(Grid grid, string text, int row)
+    private void Confirm()
     {
-        grid.Add(new TextBlock
+        if (Write(keepOpen: false))
         {
-            Text = text,
-            VerticalAlignment = VerticalAlignment.Center,
-        }, row, 0);
+            Close();
+        }
     }
 
     private bool Write(bool keepOpen)
