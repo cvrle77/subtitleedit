@@ -39600,6 +39600,21 @@ public partial class MainViewModel :
             }
         }
 
+        // Word list only means something with a word selected: with a bare caret the menu keeps just
+        // the split commands.
+        if (sender is MenuFlyout wordListFlyout)
+        {
+            var hasSelection = !string.IsNullOrWhiteSpace(EditTextBox.SelectedText);
+            foreach (var item in wordListFlyout.Items)
+            {
+                if (item is Control control &&
+                    control.Tag?.ToString() is "WordList" or "WordListSeparator")
+                {
+                    control.IsVisible = hasSelection;
+                }
+            }
+        }
+
         // The user's per-item menu choices run last so they only hide on top of the rules above.
         if (sender is MenuFlyout customizedTextBoxFlyout)
         {

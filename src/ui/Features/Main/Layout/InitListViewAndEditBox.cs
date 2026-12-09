@@ -2047,7 +2047,7 @@ public static partial class InitListViewAndEditBox
 
         if (Fork.OcrWordList)
         {
-            flyoutTextBox.Items.Add(new Separator());
+            flyoutTextBox.Items.Add(new Separator { Tag = "WordListSeparator" });
             var menuItemWordList = new MenuItem { Header = "Word list", Tag = "WordList" };
             menuItemWordList.Command = vm.ShowOcrWordListCommand;
             flyoutTextBox.Items.Add(menuItemWordList);
