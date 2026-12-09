@@ -13953,20 +13953,73 @@ public partial class MainViewModel :
     }
 
     /// <param name="onlyRows">The rows <paramref name="subtitle"/> was built from, or null for the whole grid.</param>
-    /// <summary>Screen point of the last text-box right-click, so the Word list dialog opens there.</summary>
-    internal Avalonia.PixelPoint? TextBoxContextScreenPoint { get; set; }
-
+    /// <summary>
+    /// The OCR list entry from the text box: a flyout (not a window) so it opens at the pointer and
+    /// stays there - window positioning was ignored by the window manager and the dialog kept
+    /// landing wherever it wanted.
+    /// </summary>
     [RelayCommand]
-    private async Task ShowOcrWordList()
+    private void ShowOcrWordList()
     {
-        if (Window == null)
+        var selected = (EditTextBox.SelectedText ?? string.Empty).Trim();
+        var find = new TextBox { Text = selected, Width = 150, FontSize = 12 };
+        var replace = new TextBox { Width = 150, Watermark = "Replace with", FontSize = 12 };
+        var status = new TextBlock { Text = string.Empty, MaxWidth = 310, TextWrapping = TextWrapping.Wrap, FontSize = 12 };
+        var flyout = new Avalonia.Controls.Flyout { Placement = Avalonia.Controls.PlacementMode.Pointer };
+
+        void Write(bool closeOnSuccess)
         {
-            return;
+            var message = Nikse.SubtitleEdit.Logic.Media.OcrFixListWriter.Add(find.Text ?? string.Empty, replace.Text ?? string.Empty);
+            status.Text = message;
+            if (closeOnSuccess && message.StartsWith("Added", StringComparison.Ordinal))
+            {
+                flyout.Hide();
+            }
         }
 
-        var selected = (EditTextBox.SelectedText ?? string.Empty).Trim();
-        var dialog = new OcrWordListWindow(Window, selected, TextBoxContextScreenPoint);
-        await dialog.ShowDialog(Window);
+        var buttonOk = new Button { Content = "OK", Classes = { "primary" }, FontSize = 12 };
+        var buttonCancel = new Button { Content = "Cancel", FontSize = 12 };
+        var buttons = new StackPanel
+        {
+            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Spacing = 6,
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
+            Children = { buttonCancel, buttonOk },
+        };
+
+        var panel = new StackPanel
+        {
+            Orientation = Avalonia.Layout.Orientation.Vertical,
+            Spacing = 6,
+            Width = 330,
+            Children =
+            {
+                new StackPanel
+                {
+                    Orientation = Avalonia.Layout.Orientation.Horizontal,
+                    Spacing = 6,
+                    Children = { find, replace },
+                },
+                status,
+                buttons,
+            },
+        };
+
+        flyout.Content = panel;
+
+        buttonOk.Click += (_, _) => Write(closeOnSuccess: true);
+        buttonCancel.Click += (_, _) => flyout.Hide();
+        replace.KeyDown += (_, e) =>
+        {
+            if (e.Key == Avalonia.Input.Key.Enter)
+            {
+                e.Handled = true;
+                Write(closeOnSuccess: true);
+            }
+        };
+        flyout.Opened += (_, _) => replace.Focus();
+
+        flyout.ShowAt(EditTextBox.TextControl);
     }
 
     private async Task TextToSpeech(Subtitle subtitle, Subtitle? originalSubtitle, ISet<SubtitleLineViewModel>? onlyRows)

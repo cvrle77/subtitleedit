@@ -1995,16 +1995,6 @@ public static partial class InitListViewAndEditBox
         textEditor.ContextFlyout = flyoutTextBox;
         vm.TextBoxContextFlyout = flyoutTextBox;
 
-        // Remember where the right-click landed, so the Word list dialog opens at the pointer
-        // instead of the middle of the screen.
-        textEditor.PointerPressed += (_, e) =>
-        {
-            if (e.GetCurrentPoint(textEditor).Properties.IsRightButtonPressed)
-            {
-                var point = e.GetPosition(textEditor);
-                vm.TextBoxContextScreenPoint = textEditor.PointToScreen(point);
-            }
-        };
         flyoutTextBox.Opening += vm.TextBoxContextOpening;
         // Keep the undocked tool windows from covering the text box context menu (#13325).
         WindowService.SuspendUndockedTopmostWhileOpen(flyoutTextBox);
