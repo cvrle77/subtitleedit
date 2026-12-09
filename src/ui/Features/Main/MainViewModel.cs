@@ -14020,6 +14020,14 @@ public partial class MainViewModel :
         flyout.Opened += (_, _) => replace.Focus();
 
         flyout.ShowAt(EditTextBox.TextControl);
+
+        // The flyout's content is not focusable yet when Opened fires, so the focus is set once the
+        // panel is attached - otherwise the caret stayed in Find and typing did nothing.
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            replace.Focus();
+            replace.CaretIndex = (replace.Text ?? string.Empty).Length;
+        }, Avalonia.Threading.DispatcherPriority.Loaded);
     }
 
     private async Task TextToSpeech(Subtitle subtitle, Subtitle? originalSubtitle, ISet<SubtitleLineViewModel>? onlyRows)
