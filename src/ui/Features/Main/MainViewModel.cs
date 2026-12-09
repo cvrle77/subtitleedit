@@ -39600,17 +39600,28 @@ public partial class MainViewModel :
             }
         }
 
-        // Word list only means something with a word selected: with a bare caret the menu keeps just
-        // the split commands.
+        // A selected word and "split at the caret" exclude each other: with a word selected the menu
+        // offers only Word list; with a bare caret only the split commands.
         if (sender is MenuFlyout wordListFlyout)
         {
             var hasSelection = !string.IsNullOrWhiteSpace(EditTextBox.SelectedText);
             foreach (var item in wordListFlyout.Items)
             {
-                if (item is Control control &&
-                    control.Tag?.ToString() is "WordList" or "WordListSeparator")
+                if (item is not Control control)
                 {
-                    control.IsVisible = hasSelection;
+                    continue;
+                }
+
+                switch (control.Tag?.ToString())
+                {
+                    case "WordList":
+                    case "WordListSeparator":
+                        control.IsVisible = hasSelection;
+                        break;
+                    case "TextBoxSplitAtVideo":
+                    case "TextBoxSplitAtCursor":
+                        control.IsVisible = !hasSelection;
+                        break;
                 }
             }
         }
