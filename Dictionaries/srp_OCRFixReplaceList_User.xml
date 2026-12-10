@@ -6317,9 +6317,30 @@
     <Word to="Ovseno" from="Oseno" />
     <Word to="ohladiti" from="ukladiti" />
     <Word to="Ohladiti" from="Ukladiti" />
-      <Word to="Primetićete" from="Primetit ćete" />
     <Word to="upljučicu" from="uključicu" />
     <Word to="Upljučicu" from="Uključicu" />
+      <Word to="kajsija" from="gajsija" />
+    <Word to="Kajsija" from="Gajsija" />
+    <Word to="dangubimo" from="dangugimo" />
+    <Word to="Dangubimo" from="Dangugimo" />
+    <Word to="pečenje" from="tečenje" />
+    <Word to="Pečenje" from="Tečenje" />
+    <Word to="svađamo" from="tlađamo" />
+    <Word to="Svađamo" from="Tlađamo" />
+    <Word to="poravna" from="uravna" />
+    <Word to="Poravna" from="Uravna" />
+    <Word to="premerila" from="kremarival" />
+    <Word to="Premerila" from="Kremarival" />
+    <Word to="mutimo" from="nitimo" />
+    <Word to="Mutimo" from="Nitimo" />
+    <Word to="gasila" from="nasila" />
+    <Word to="Gasila" from="Nasila" />
+    <Word to="procedila" from="procijedila" />
+    <Word to="Procedila" from="Procijedila" />
+    <Word to="acetatnu" from="acidatno" />
+    <Word to="Acetatnu" from="Acidatno" />
+    <Word to="ceđenim" from="sjeđenim" />
+    <Word to="Ceđenim" from="Sjeđenim" />
 </WholeWords>
   <PartialLines>
     <LinePart to="napraviću" from="napravit ću" />
@@ -6798,7 +6819,7 @@
     <LinePart to="praziluka" from="prazi luka" />
     <LinePart to="praziluk" from="prazi luk" />
     <LinePart to="prazilukom" from="prazi lukom" />
-      <LinePart to="Aktiviraću" from="Aktivirat ću" />
+    <LinePart to="Aktiviraću" from="Aktivirat ću" />
     <LinePart to="aktiviraćeš" from="aktivirat ćeš" />
     <LinePart to="Aktiviraćeš" from="Aktivirat ćeš" />
     <LinePart to="Aktiviraće" from="Aktivirat će" />
@@ -6891,6 +6912,9 @@
     <LinePart to="Uključićemo" from="Uključit ćemo" />
     <LinePart to="uključićete" from="uključit ćete" />
     <LinePart to="Uključićete" from="Uključit ćete" />
+      <LinePart to="Primetićete" from="Primetit ćete" />
+    <LinePart to="videćemo" from="vidjet će mog" />
+    <LinePart to="Videćemo" from="Vidjet će mog" />
 </PartialLines>
   <BeginLines />
   <EndLines />
