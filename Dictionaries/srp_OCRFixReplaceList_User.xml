@@ -593,251 +593,251 @@
     <Word to="Rozen" from="Ruzen" />
     <Word to="Zaokružite" from="Zakružite" />
     <Word to="pokvasite" from="pokvacite" />
-    <Word from="Evako" to="Ovako" />
-    <Word from="uklagijom" to="oklagijom" />
-    <Word from="sljedeći" to="sledeći" />
-    <Word from="kihle" to="kifle" />
-    <Word from="kihlice" to="kiflice" />
-    <Word from="primjer" to="primer" />
-    <Word from="zaborali" to="zaboravili" />
-    <Word from="zaborala" to="zaboravila" />
-    <Word from="Loftice" to="Loptice" />
-    <Word from="lofticama" to="lopticama" />
-    <Word from="lofticu" to="lopticu" />
-    <Word from="precisno" to="precizno" />
-    <Word from="rastupite" to="rastopite" />
-    <Word from="Naprimer" to="Na primer" />
-    <Word from="Razločim" to="Razvlačim" />
-    <Word from="malju" to="manju" />
-    <Word from="posulju" to="posudu" />
-    <Word from="otupim" to="otopim" />
-    <Word from="rašidite" to="raširite" />
-    <Word from="umućim" to="umočim" />
-    <Word from="razvućemo" to="razvučemo" />
-    <Word from="Razvućemo" to="Razvučemo" />
-    <Word from="razvućete" to="razvučete" />
-    <Word from="troglavi" to="trouglovi" />
-    <Word from="trogao" to="trougao" />
-    <Word from="očecite" to="odsecite" />
-    <Word from="tijesto" to="testo" />
-    <Word from="grbalo" to="grbavo" />
-    <Word from="preklijem" to="prekrijem" />
-    <Word from="tista" to="testa" />
-    <Word from="razlučate" to="razvučete" />
-    <Word from="Nadir" to="nadev" />
-    <Word from="priliv" to="preliv" />
-    <Word from="prilivom" to="prelivom" />
-    <Word from="započinjam" to="započinjem" />
-    <Word from="pauljimo" to="pouljimo" />
-    <Word from="prelev" to="preliv" />
-    <Word from="puljite" to="pouljite" />
-    <Word from="Nasjeckajte" to="Naseckajte" />
-    <Word from="nasjeckajte" to="naseckajte" />
-    <Word from="sjeckane" to="seckane" />
-    <Word from="rerno" to="rerna" />
-    <Word from="utršim" to="utrošim" />
-    <Word from="premašamo" to="premažemo" />
-    <Word from="mekono" to="mekano" />
-    <Word from="Prelijevam" to="Prelivam" />
-    <Word from="dijel" to="deo" />
-    <Word from="vopticu" to="lopticu" />
-    <Word from="dijelove" to="delove" />
-    <Word from="tacinu" to="tacnu" />
-    <Word from="ukrenuti" to="okrenuti" />
-    <Word from="laptice" to="loptice" />
-    <Word from="ukladijom" to="oklagijom" />
-    <Word from="razvačanja" to="razvlačenja" />
-    <Word from="Razvačimo" to="Razvlačimo" />
-    <Word from="tamko" to="tanko" />
-    <Word from="Oprilike" to="Otprilike" />
-    <Word from="Pospim" to="Pospem" />
-    <Word from="razvačem" to="razvlačim" />
-    <Word from="Razvačem" to="Razvlačim" />
-    <Word from="istiram" to="isteram" />
-    <Word from="čoškove" to="ćoškove" />
-    <Word from="razvačilo" to="razvlačilo" />
-    <Word from="razvačite" to="razvlačite" />
-    <Word from="postno" to="posno" />
-    <Word from="postnim" to="posnim" />
-    <Word from="izavrla" to="izabrala" />
-    <Word from="uzivam" to="uzimam" />
-    <Word from="lešnjaka" to="lešnika" />
-    <Word from="Lešnjaka" to="Lešnika" />
-    <Word from="izvodila" to="izvadila" />
-    <Word from="pirinac" to="pirinač" />
-    <Word from="namožete" to="namažete" />
-    <Word from="kašliku" to="kašiku" />
-    <Word from="taknu" to="tacnu" />
-    <Word from="postnog" to="posnog" />
-    <Word from="postni" to="posni" />
-    <Word from="poslim" to="posnim" />
-    <Word from="sugog" to="suvog" />
-    <Word from="prilike" to="otprilike" />
-    <Word from="smjesta" to="smesa" />
-    <Word from="lijepi" to="lepi" />
-    <Word from="spanača" to="spanaća" />
-    <Word from="spanač" to="spanać" />
-    <Word from="mjestu" to="mestu" />
-    <Word from="mjesto" to="mesto" />
-    <Word from="Postupemo" to="Pospemo" />
-    <Word from="postupemo" to="pospemo" />
-    <Word from="Ukrinemo" to="Okrenemo" />
-    <Word from="klagiju" to="oklagiju" />
-    <Word from="pošpete" to="pospete" />
-    <Word from="rjerne" to="rerne" />
-    <Word from="pešuna" to="peršuna" />
-    <Word from="prisječem" to="presečem" />
-    <Word from="promišam" to="promešam" />
-    <Word from="namožemo" to="namažemo" />
-    <Word from="svešeg" to="svežeg" />
-    <Word from="potavkamo" to="potapkamo" />
-    <Word from="ravnoverno" to="ravnomerno" />
-    <Word from="sipna" to="sitna" />
-    <Word from="započenjemo" to="započinjemo" />
-    <Word from="mamaže" to="namaže" />
-    <Word from="htjela" to="htela" />
-    <Word from="procijenite" to="procenite" />
-    <Word from="torsi" to="torti" />
-    <Word from="mišam" to="mešam" />
-    <Word from="ugućene" to="ukućane" />
-    <Word from="badnje" to="Badnje" />
-    <Word from="lijep" to="lep" />
-    <Word from="ocjedio" to="ocedio" />
-    <Word from="precijepim" to="precepim" />
-    <Word from="premašemo" to="premažemo" />
-    <Word from="promesam" to="promešam" />
-    <Word from="revnom" to="rernom" />
-    <Word from="prepaciti" to="prebaciti" />
-    <Word from="rjena" to="rerna" />
-    <Word from="kuhanje" to="kuvanje" />
-    <Word from="postotak" to="procenat" />
-    <Word from="mašlaca" to="maslaca" />
-    <Word from="nadjema" to="nadeva" />
-    <Word from="posluću" to="posuću" />
-    <Word from="ravnju" to="ravnu" />
-    <Word from="Tijesto" to="Testo" />
-    <Word from="fleh" to="pleh" />
-    <Word from="redma" to="rerna" />
-    <Word from="valjače" to="varjače" />
-    <Word from="cijelom" to="celom" />
-    <Word from="pospevamo" to="pospemo" />
-    <Word from="oblatne" to="oblande" />
-    <Word from="kvasec" to="kvasac" />
-    <Word from="plef" to="pleh" />
-    <Word from="Revna" to="Rerna" />
-    <Word from="revna" to="rerna" />
-    <Word from="Prstokvad" to="Prstohvat" />
-    <Word from="revni," to="rerni," />
-    <Word from="varjacu" to="varjaču" />
-    <Word from="redni" to="rerni" />
-    <Word from="strilišu" to="sterilišu" />
-    <Word from="Obrišajte" to="Obrišete" />
-    <Word from="tijegle" to="tegle" />
-    <Word from="umoćite" to="umočite" />
-    <Word from="Reuna" to="Rerna" />
-    <Word from="retne" to="rerne" />
-    <Word from="razcepimo" to="rascepimo" />
-    <Word from="provjerimo" to="proverimo" />
-    <Word from="ocijedite" to="ocedite" />
-    <Word from="zagrijala" to="zagrejala" />
-    <Word from="kuhanja" to="kuvanja" />
-    <Word from="otkrela" to="otkrila" />
-    <Word from="gumboce" to="gomboce" />
-    <Word from="knegle" to="knedle" />
-    <Word from="šokljivama" to="sa šljivama" />
-    <Word from="Uvde" to="Ovde" />
-    <Word from="švive" to="šljive" />
-    <Word from="šviju" to="šljivu" />
-    <Word from="propršiti" to="propržiti" />
-    <Word from="sluši" to="služi" />
-    <Word from="razlačilo" to="razvlačilo" />
-    <Word from="okladije" to="oklagije" />
-    <Word from="rierna" to="rerna" />
-    <Word from="rierne" to="rerne" />
-    <Word from="riernama" to="rernama" />
-    <Word from="pomoranče" to="pomorandže" />
-    <Word from="piškute" to="piškote" />
-    <Word from="preljev" to="preliv" />
-    <Word from="kesticu" to="kesicu" />
-    <Word from="razklanjamo" to="rasklanjamo" />
-    <Word from="preliju" to="preliv" />
-    <Word from="oklađa" to="oklagijom" />
-    <Word from="namazate" to="namažete" />
-    <Word from="oklagem" to="oklagijom" />
-    <Word from="popljučiću" to="uključiću" />
-    <Word from="Dijelimo" to="Delimo" />
-    <Word from="Dijelite" to="Delite" />
-    <Word from="dijelimo." to="delimo." />
-    <Word from="vrenu" to="rernu" />
-    <Word from="čuftice" to="ćuftice" />
-    <Word from="čufte" to="ćufte" />
-    <Word from="osjetim" to="osetim" />
-    <Word from="zagrejelo" to="zagrejalo" />
-    <Word from="patliđana" to="patlidžana" />
-    <Word from="patliđan" to="patlidžan" />
-    <Word from="uguliti" to="oguliti" />
-    <Word from="smedjarevac" to="Smederevac" />
-    <Word from="sporetu" to="šporetu" />
-    <Word from="ugasnite" to="ugasite" />
-    <Word from="brše" to="brže" />
-    <Word from="prevacim" to="prebacim" />
-    <Word from="čuftica" to="ćuftica" />
-    <Word from="čufta" to="ćufta" />
-    <Word from="klavicom" to="glavicom" />
-    <Word from="dimstanje" to="dinstanje" />
-    <Word from="čuhte" to="ćufte" />
-    <Word from="ovruk" to="obrok" />
-    <Word from="usritnite" to="usitnite" />
-    <Word from="vatu" to="vatru" />
-    <Word from="opraćujemo" to="opraćemo" />
-    <Word from="proprši" to="proprži" />
-    <Word from="prljaštine" to="prljavštine" />
-    <Word from="nasječete" to="nasečete" />
-    <Word from="melja" to="melje" />
-    <Word from="protržimo" to="propržimo" />
-    <Word from="šervu" to="šerpu" />
-    <Word from="čuvte" to="ćufte" />
-    <Word from="cijelog" to="celog" />
-    <Word from="tiflicu" to="kiflicu" />
-    <Word from="tiflica" to="kiflica" />
-    <Word from="tiflice" to="kiflice" />
-    <Word from="nadjevene" to="nadevene" />
-    <Word from="samrzivač" to="zamrzivač" />
-    <Word from="razmučeni" to="razmućeni" />
-    <Word from="rasklojam" to="rasklonim" />
-    <Word from="isećete" to="isečete" />
-    <Word from="bogačice" to="pogačice" />
-    <Word from="Bogačice" to="Pogačice" />
-    <Word from="isećem" to="isečem" />
-    <Word from="kihlica" to="kiflica" />
-    <Word from="Kihlice" to="Kiflice" />
-    <Word from="Kihle" to="Kifle" />
-    <Word from="Đevraci" to="Đevreci" />
-    <Word from="zagrijanim" to="zagrejanim" />
-    <Word from="razvlacilo" to="razvlačilo" />
-    <Word from="kombinavam" to="kombinovano" />
-    <Word from="današnjom" to="današnjem" />
-    <Word from="pogaćice" to="pogačice" />
-    <Word from="pravugaonika" to="pravougaonika" />
-    <Word from="randaju" to="rendanju" />
-    <Word from="prebačite" to="prebacite" />
-    <Word from="Cel" to="Ceo" />
-    <Word from="nuž" to="nož" />
-    <Word from="uklupim" to="uklopim" />
-    <Word from="onovo" to="ponovo" />
-    <Word from="rasećem" to="rasečem" />
-    <Word from="Preklupimo" to="Preklopimo" />
-    <Word from="krajke" to="okrajke" />
-    <Word from="mrširati" to="raširiti" />
-    <Word from="dob'" to="dok" />
-    <Word from="uzivamo" to="uzimamo" />
-    <Word from="poluvinu" to="polovinu" />
-    <Word from="Ples" to="Pleh" />
-    <Word from="astanu" to="ostanu" />
-    <Word from="prepečenja" to="pre pečenja" />
-    <Word from="pogačici" to="pogačice" />
-    <Word from="kogačice" to="pogačice" />
-    <Word from="omarvenula" to="omanula" />
+    <Word to="Ovako" from="Evako" />
+    <Word to="oklagijom" from="uklagijom" />
+    <Word to="sledeći" from="sljedeći" />
+    <Word to="kifle" from="kihle" />
+    <Word to="kiflice" from="kihlice" />
+    <Word to="primer" from="primjer" />
+    <Word to="zaboravili" from="zaborali" />
+    <Word to="zaboravila" from="zaborala" />
+    <Word to="Loptice" from="Loftice" />
+    <Word to="lopticama" from="lofticama" />
+    <Word to="lopticu" from="lofticu" />
+    <Word to="precizno" from="precisno" />
+    <Word to="rastopite" from="rastupite" />
+    <Word to="Na primer" from="Naprimer" />
+    <Word to="Razvlačim" from="Razločim" />
+    <Word to="manju" from="malju" />
+    <Word to="posudu" from="posulju" />
+    <Word to="otopim" from="otupim" />
+    <Word to="raširite" from="rašidite" />
+    <Word to="umočim" from="umućim" />
+    <Word to="razvučemo" from="razvućemo" />
+    <Word to="Razvučemo" from="Razvućemo" />
+    <Word to="razvučete" from="razvućete" />
+    <Word to="trouglovi" from="troglavi" />
+    <Word to="trougao" from="trogao" />
+    <Word to="odsecite" from="očecite" />
+    <Word to="testo" from="tijesto" />
+    <Word to="grbavo" from="grbalo" />
+    <Word to="prekrijem" from="preklijem" />
+    <Word to="testa" from="tista" />
+    <Word to="razvučete" from="razlučate" />
+    <Word to="nadev" from="Nadir" />
+    <Word to="preliv" from="priliv" />
+    <Word to="prelivom" from="prilivom" />
+    <Word to="započinjem" from="započinjam" />
+    <Word to="pouljimo" from="pauljimo" />
+    <Word to="preliv" from="prelev" />
+    <Word to="pouljite" from="puljite" />
+    <Word to="Naseckajte" from="Nasjeckajte" />
+    <Word to="naseckajte" from="nasjeckajte" />
+    <Word to="seckane" from="sjeckane" />
+    <Word to="rerna" from="rerno" />
+    <Word to="utrošim" from="utršim" />
+    <Word to="premažemo" from="premašamo" />
+    <Word to="mekano" from="mekono" />
+    <Word to="Prelivam" from="Prelijevam" />
+    <Word to="deo" from="dijel" />
+    <Word to="lopticu" from="vopticu" />
+    <Word to="delove" from="dijelove" />
+    <Word to="tacnu" from="tacinu" />
+    <Word to="okrenuti" from="ukrenuti" />
+    <Word to="loptice" from="laptice" />
+    <Word to="oklagijom" from="ukladijom" />
+    <Word to="razvlačenja" from="razvačanja" />
+    <Word to="Razvlačimo" from="Razvačimo" />
+    <Word to="tanko" from="tamko" />
+    <Word to="Otprilike" from="Oprilike" />
+    <Word to="Pospem" from="Pospim" />
+    <Word to="razvlačim" from="razvačem" />
+    <Word to="Razvlačim" from="Razvačem" />
+    <Word to="isteram" from="istiram" />
+    <Word to="ćoškove" from="čoškove" />
+    <Word to="razvlačilo" from="razvačilo" />
+    <Word to="razvlačite" from="razvačite" />
+    <Word to="posno" from="postno" />
+    <Word to="posnim" from="postnim" />
+    <Word to="izabrala" from="izavrla" />
+    <Word to="uzimam" from="uzivam" />
+    <Word to="lešnika" from="lešnjaka" />
+    <Word to="Lešnika" from="Lešnjaka" />
+    <Word to="izvadila" from="izvodila" />
+    <Word to="pirinač" from="pirinac" />
+    <Word to="namažete" from="namožete" />
+    <Word to="kašiku" from="kašliku" />
+    <Word to="tacnu" from="taknu" />
+    <Word to="posnog" from="postnog" />
+    <Word to="posni" from="postni" />
+    <Word to="posnim" from="poslim" />
+    <Word to="suvog" from="sugog" />
+    <Word to="otprilike" from="prilike" />
+    <Word to="smesa" from="smjesta" />
+    <Word to="lepi" from="lijepi" />
+    <Word to="spanaća" from="spanača" />
+    <Word to="spanać" from="spanač" />
+    <Word to="mestu" from="mjestu" />
+    <Word to="mesto" from="mjesto" />
+    <Word to="Pospemo" from="Postupemo" />
+    <Word to="pospemo" from="postupemo" />
+    <Word to="Okrenemo" from="Ukrinemo" />
+    <Word to="oklagiju" from="klagiju" />
+    <Word to="pospete" from="pošpete" />
+    <Word to="rerne" from="rjerne" />
+    <Word to="peršuna" from="pešuna" />
+    <Word to="presečem" from="prisječem" />
+    <Word to="promešam" from="promišam" />
+    <Word to="namažemo" from="namožemo" />
+    <Word to="svežeg" from="svešeg" />
+    <Word to="potapkamo" from="potavkamo" />
+    <Word to="ravnomerno" from="ravnoverno" />
+    <Word to="sitna" from="sipna" />
+    <Word to="započinjemo" from="započenjemo" />
+    <Word to="namaže" from="mamaže" />
+    <Word to="htela" from="htjela" />
+    <Word to="procenite" from="procijenite" />
+    <Word to="torti" from="torsi" />
+    <Word to="mešam" from="mišam" />
+    <Word to="ukućane" from="ugućene" />
+    <Word to="Badnje" from="badnje" />
+    <Word to="lep" from="lijep" />
+    <Word to="ocedio" from="ocjedio" />
+    <Word to="precepim" from="precijepim" />
+    <Word to="premažemo" from="premašemo" />
+    <Word to="promešam" from="promesam" />
+    <Word to="rernom" from="revnom" />
+    <Word to="prebaciti" from="prepaciti" />
+    <Word to="rerna" from="rjena" />
+    <Word to="kuvanje" from="kuhanje" />
+    <Word to="procenat" from="postotak" />
+    <Word to="maslaca" from="mašlaca" />
+    <Word to="nadeva" from="nadjema" />
+    <Word to="posuću" from="posluću" />
+    <Word to="ravnu" from="ravnju" />
+    <Word to="Testo" from="Tijesto" />
+    <Word to="pleh" from="fleh" />
+    <Word to="rerna" from="redma" />
+    <Word to="varjače" from="valjače" />
+    <Word to="celom" from="cijelom" />
+    <Word to="pospemo" from="pospevamo" />
+    <Word to="oblande" from="oblatne" />
+    <Word to="kvasac" from="kvasec" />
+    <Word to="pleh" from="plef" />
+    <Word to="Rerna" from="Revna" />
+    <Word to="rerna" from="revna" />
+    <Word to="Prstohvat" from="Prstokvad" />
+    <Word to="rerni," from="revni," />
+    <Word to="varjaču" from="varjacu" />
+    <Word to="rerni" from="redni" />
+    <Word to="sterilišu" from="strilišu" />
+    <Word to="Obrišete" from="Obrišajte" />
+    <Word to="tegle" from="tijegle" />
+    <Word to="umočite" from="umoćite" />
+    <Word to="Rerna" from="Reuna" />
+    <Word to="rerne" from="retne" />
+    <Word to="rascepimo" from="razcepimo" />
+    <Word to="proverimo" from="provjerimo" />
+    <Word to="ocedite" from="ocijedite" />
+    <Word to="zagrejala" from="zagrijala" />
+    <Word to="kuvanja" from="kuhanja" />
+    <Word to="otkrila" from="otkrela" />
+    <Word to="gomboce" from="gumboce" />
+    <Word to="knedle" from="knegle" />
+    <Word to="sa šljivama" from="šokljivama" />
+    <Word to="Ovde" from="Uvde" />
+    <Word to="šljive" from="švive" />
+    <Word to="šljivu" from="šviju" />
+    <Word to="propržiti" from="propršiti" />
+    <Word to="služi" from="sluši" />
+    <Word to="razvlačilo" from="razlačilo" />
+    <Word to="oklagije" from="okladije" />
+    <Word to="rerna" from="rierna" />
+    <Word to="rerne" from="rierne" />
+    <Word to="rernama" from="riernama" />
+    <Word to="pomorandže" from="pomoranče" />
+    <Word to="piškote" from="piškute" />
+    <Word to="preliv" from="preljev" />
+    <Word to="kesicu" from="kesticu" />
+    <Word to="rasklanjamo" from="razklanjamo" />
+    <Word to="preliv" from="preliju" />
+    <Word to="oklagijom" from="oklađa" />
+    <Word to="namažete" from="namazate" />
+    <Word to="oklagijom" from="oklagem" />
+    <Word to="uključiću" from="popljučiću" />
+    <Word to="Delimo" from="Dijelimo" />
+    <Word to="Delite" from="Dijelite" />
+    <Word to="delimo." from="dijelimo." />
+    <Word to="rernu" from="vrenu" />
+    <Word to="ćuftice" from="čuftice" />
+    <Word to="ćufte" from="čufte" />
+    <Word to="osetim" from="osjetim" />
+    <Word to="zagrejalo" from="zagrejelo" />
+    <Word to="patlidžana" from="patliđana" />
+    <Word to="patlidžan" from="patliđan" />
+    <Word to="oguliti" from="uguliti" />
+    <Word to="Smederevac" from="smedjarevac" />
+    <Word to="šporetu" from="sporetu" />
+    <Word to="ugasite" from="ugasnite" />
+    <Word to="brže" from="brše" />
+    <Word to="prebacim" from="prevacim" />
+    <Word to="ćuftica" from="čuftica" />
+    <Word to="ćufta" from="čufta" />
+    <Word to="glavicom" from="klavicom" />
+    <Word to="dinstanje" from="dimstanje" />
+    <Word to="ćufte" from="čuhte" />
+    <Word to="obrok" from="ovruk" />
+    <Word to="usitnite" from="usritnite" />
+    <Word to="vatru" from="vatu" />
+    <Word to="opraćemo" from="opraćujemo" />
+    <Word to="proprži" from="proprši" />
+    <Word to="prljavštine" from="prljaštine" />
+    <Word to="nasečete" from="nasječete" />
+    <Word to="melje" from="melja" />
+    <Word to="propržimo" from="protržimo" />
+    <Word to="šerpu" from="šervu" />
+    <Word to="ćufte" from="čuvte" />
+    <Word to="celog" from="cijelog" />
+    <Word to="kiflicu" from="tiflicu" />
+    <Word to="kiflica" from="tiflica" />
+    <Word to="kiflice" from="tiflice" />
+    <Word to="nadevene" from="nadjevene" />
+    <Word to="zamrzivač" from="samrzivač" />
+    <Word to="razmućeni" from="razmučeni" />
+    <Word to="rasklonim" from="rasklojam" />
+    <Word to="isečete" from="isećete" />
+    <Word to="pogačice" from="bogačice" />
+    <Word to="Pogačice" from="Bogačice" />
+    <Word to="isečem" from="isećem" />
+    <Word to="kiflica" from="kihlica" />
+    <Word to="Kiflice" from="Kihlice" />
+    <Word to="Kifle" from="Kihle" />
+    <Word to="Đevreci" from="Đevraci" />
+    <Word to="zagrejanim" from="zagrijanim" />
+    <Word to="razvlačilo" from="razvlacilo" />
+    <Word to="kombinovano" from="kombinavam" />
+    <Word to="današnjem" from="današnjom" />
+    <Word to="pogačice" from="pogaćice" />
+    <Word to="pravougaonika" from="pravugaonika" />
+    <Word to="rendanju" from="randaju" />
+    <Word to="prebacite" from="prebačite" />
+    <Word to="Ceo" from="Cel" />
+    <Word to="nož" from="nuž" />
+    <Word to="uklopim" from="uklupim" />
+    <Word to="ponovo" from="onovo" />
+    <Word to="rasečem" from="rasećem" />
+    <Word to="Preklopimo" from="Preklupimo" />
+    <Word to="okrajke" from="krajke" />
+    <Word to="raširiti" from="mrširati" />
+    <Word to="dok" from="dob'" />
+    <Word to="uzimamo" from="uzivamo" />
+    <Word to="polovinu" from="poluvinu" />
+    <Word to="Pleh" from="Ples" />
+    <Word to="ostanu" from="astanu" />
+    <Word to="pre pečenja" from="prepečenja" />
+    <Word to="pogačice" from="pogačici" />
+    <Word to="pogačice" from="kogačice" />
+    <Word to="omanula" from="omarvenula" />
     <Word to="bela" from="bijela" />
     <Word to="belancu" from="bjelancu" />
     <Word to="belanjak" from="bjelanjak" />
@@ -2174,9 +2174,9 @@
     <Word to="želelo" from="željelo" />
     <Word to="želeo" from="želio" />
     <Word to="želeti" from="željeti" />
-    <Word from="oduševiđate" to="oduševićete" />
-    <Word from="loftica" to="loptica" />
-    <Word from="dostopso" to="otopio" />
+    <Word to="oduševićete" from="oduševiđate" />
+    <Word to="loptica" from="loftica" />
+    <Word to="otopio" from="dostopso" />
     <Word to="sticeš" from="stjeceš" />
     <Word to="cela" from="cijela" />
     <Word to="cele" from="cijele" />
@@ -2411,16 +2411,16 @@
     <Word to="štedeti" from="stedjeti" />
     <Word to="štedeti" from="štedjeti" />
     <Word to="želeti" from="zeljeti" />
-    <Word from="ostajalo" to="odstajalo" />
-    <Word from="dostopio" to="rastopio" />
-    <Word from="grama." to="grama" />
-    <Word from="brašnu" to="brašno" />
-    <Word from="zagrajte" to="zagrejte" />
-    <Word from="Prijetno" to="Prijatno!" />
-    <Word from="Udmete" to="Uzmete" />
-    <Word from="kesta" to="kesa" />
-    <Word from="rulnicu" to="rolnicu" />
-    <Word from="razlažiti" to="razvlačiti" />
+    <Word to="odstajalo" from="ostajalo" />
+    <Word to="rastopio" from="dostopio" />
+    <Word to="grama" from="grama." />
+    <Word to="brašno" from="brašnu" />
+    <Word to="zagrejte" from="zagrajte" />
+    <Word to="Prijatno!" from="Prijetno" />
+    <Word to="Uzmete" from="Udmete" />
+    <Word to="kesa" from="kesta" />
+    <Word to="rolnicu" from="rulnicu" />
+    <Word to="razvlačiti" from="razlažiti" />
     <Word to="kesu" from="kestu" />
     <Word to="mekana" from="mekra" />
     <Word to="mekane" from="mekre" />
@@ -2435,14 +2435,14 @@
     <Word to="razvlačiti" from="razlaciti" />
     <Word to="rolnica" from="rulnica" />
     <Word to="rolnicom" from="rulnicom" />
-    <Word from="sastojići" to="sastojci" />
-    <Word from="Mesanje" to="Mešenje" />
-    <Word from="pretporučujem" to="preporučujem" />
-    <Word from="poveze" to="poveže" />
-    <Word from="umučite" to="umočite" />
-    <Word from="isparsirati" to="ispasirati" />
-    <Word from="kužić" to="pužić" />
-    <Word from="Ociječete" to="Odsečete" />
+    <Word to="sastojci" from="sastojići" />
+    <Word to="Mešenje" from="Mesanje" />
+    <Word to="preporučujem" from="pretporučujem" />
+    <Word to="poveže" from="poveze" />
+    <Word to="umočite" from="umučite" />
+    <Word to="ispasirati" from="isparsirati" />
+    <Word to="pužić" from="kužić" />
+    <Word to="Odsečete" from="Ociječete" />
     <Word to="ivice" from="imice" />
     <Word to="mocarela" from="mozzarello" />
     <Word to="ugrejano" from="ugrejeno" />
@@ -2451,10 +2451,10 @@
     <Word to="kifle" from="vite" />
     <Word to="rukom" from="zukom" />
     <Word to="spoljne" from="spodne" />
-    <Word from="stređene" to="sređene" />
-    <Word from="Pristrećemo" to="Presečemo" />
-    <Word from="nacjedimo" to="nacedimo" />
-    <Word from="naranđu" to="narandžu" />
+    <Word to="sređene" from="stređene" />
+    <Word to="Presečemo" from="Pristrećemo" />
+    <Word to="nacedimo" from="nacjedimo" />
+    <Word to="narandžu" from="naranđu" />
     <Word to="čokolade" from="čkolade" />
     <Word to="čokolada" from="čkolada" />
     <Word to="frižider" from="hrižider" />
@@ -2475,9 +2475,9 @@
     <Word to="bajadera" from="bandjera" />
     <Word to="bajaderu" from="pajaderu" />
     <Word to="bajadera" from="pajadera" />
-    <Word from="krukno" to="krupno" />
-    <Word from="vrašnje" to="brašna" />
-    <Word from="Uzmate" to="Uzmete" />
+    <Word to="krupno" from="krukno" />
+    <Word to="brašna" from="vrašnje" />
+    <Word to="Uzmete" from="Uzmate" />
     <Word to="puna ova" from="punova" />
     <Word to="ne stavite" from="nestavite" />
     <Word to="zadebljane" from="zazebljane" />
@@ -3286,7 +3286,6 @@
     <Word to="Grudvica" from="Krudvica" />
     <Word to="Promešajte" from="Promješajte" />
     <Word to="Skroz" from="Skrus" />
-    <Word to="dna" from="dNA" />
     <Word to="Redosledom" from="Redosvodom" />
     <Word to="uzmemo" from="uzbemo" />
     <Word to="Maslac" from="Masloc" />
@@ -3453,11 +3452,9 @@
     <Word to="Rerna nam" from="Relanom" />
     <Word to="Smešu" from="Smjesu" />
     <Word to="Kesice" from="Kjestice" />
-    <Word to="Grama" from="Gr" />
     <Word to="Pomešamo" from="Pomiješamo" />
     <Word to="Zagrejemo" from="Zagrijemo" />
     <Word to="Umočimo" from="Umućimo" />
-    <Word to="lan" from="lAN" />
     <Word to="Umočim" from="Umoćim" />
     <Word to="Razvučete" from="Razvučate" />
     <Word to="Pospem" from="Pospetem" />
@@ -5974,11 +5971,9 @@
     <Word to="Ispekao" from="Ispeka" />
     <Word to="Nabijte" from="Nabite" />
     <Word to="Slatka" from="Slaska" />
-    <Word from="omešate" to="promešate" />
-    <Word from="prosejamo" to="prosejemo" />
+    <Word to="promešate" from="omešate" />
+    <Word to="prosejemo" from="prosejamo" />
     <Word to="Žicom" from="Žitom" />
-    <Word to="ukljuČicu" from="upljuČicu" />
-    <Word to="UkljuČicu" from="UpljuČicu" />
     <Word to="celu" from="Ćevu" />
     <Word to="ukrojite" from="udrojite" />
     <Word to="Ukrojite" from="Udrojite" />
@@ -6073,7 +6068,7 @@
     <Word to="Preterani" from="Pretjerani" />
     <Word to="Prekrijem" from="Prekrejem" />
     <Word to="prekrijem" from="prekrejem" />
-    <Word from="ugubna" to="ukupna" />
+    <Word to="ukupna" from="ugubna" />
     <Word to="ukućani" from="ukućeni" />
     <Word to="Ukućani" from="Ukućeni" />
     <Word to="sipam" from="cipam" />
@@ -6108,7 +6103,7 @@
     <Word to="Susama" from="Susava" />
     <Word to="susam" from="susav" />
     <Word to="Susam" from="Susav" />
-    <Word from="maslanca" to="maslaca" />
+    <Word to="maslaca" from="maslanca" />
     <Word to="varjače" from="varjačem" />
     <Word to="Varjače" from="Varjačem" />
     <Word to="iscrtamo" from="istrtamo" />
@@ -6161,7 +6156,7 @@
     <Word to="Kontra" from="Kontrap" />
     <Word to="utrošimo" from="utršimo" />
     <Word to="Utrošimo" from="Utršimo" />
-    <Word from="Razmrila" to="Razmerila" />
+    <Word to="Razmerila" from="Razmrila" />
     <Word to="razmerila" from="razmrila" />
     <Word to="mikserom" from="vikserom" />
     <Word to="Mikserom" from="Vikserom" />
@@ -6276,21 +6271,55 @@
     <Word to="isečem" from="isetem" />
     <Word to="Isečem" from="Isetem" />
     <Word to="Dragi" from="Drađi" />
-    <Word from="mjerite" to="merite" />
-    <Word from="smeša" to="smesa" />
-    <Word from="samljevenih" to="samlevenih" />
-    <Word from="tekućine" to="tečnosti" />
-    <Word from="žlice" to="kašike" />
-    <Word from="Phila" to="Fila" />
-    <Word from="funkcionira" to="funkcioniše" />
-    <Word from="Rosen" to="Rozen" />
-    <Word from="mikrovalnoj" to="mikrotalasnoj" />
-    <Word from="mikrovalne" to="mikrotalasne" />
-    <Word from="izmiješate" to="izmešate" />
-      <Word to="lepo" from="lefu" />
+    <Word to="merite" from="mjerite" />
+    <Word to="smesa" from="smeša" />
+    <Word to="samlevenih" from="samljevenih" />
+    <Word to="tečnosti" from="tekućine" />
+    <Word to="kašike" from="žlice" />
+    <Word to="Fila" from="Phila" />
+    <Word to="funkcioniše" from="funkcionira" />
+    <Word to="Rozen" from="Rosen" />
+    <Word to="mikrotalasnoj" from="mikrovalnoj" />
+    <Word to="mikrotalasne" from="mikrovalne" />
+    <Word to="izmešate" from="izmiješate" />
+    <Word to="lepo" from="lefu" />
     <Word to="Lepo" from="Lefu" />
     <Word to="raspremimo" from="raspremljamo" />
     <Word to="Raspremimo" from="Raspremljamo" />
+    <Word to="sklonimo" from="zglonimo" />
+    <Word to="pekmezom" from="pekmazom" />
+    <Word to="osetite" from="osjetite" />
+    <Word to="prazne" from="frazne" />
+    <Word to="sojine" from="soline" />
+    <Word to="prodinsta" from="frodista" />
+    <Word to="prodinstam" from="prodizdam" />
+    <Word to="sojine" from="sojne" />
+    <Word to="prodinstamo" from="prodjelstam" />
+    <Word to="sojinih" from="sojnih" />
+    <Word to="pahuljica" from="pakuljica" />
+    <Word to="Ovsene" from="Ovstrne" />
+    <Word to="ovsene" from="osene" />
+    <Word to="pahuljice" from="pakuljice" />
+    <Word to="bademovo" from="badrmovo" />
+    <Word to="tim" from="Tim" />
+    <Word to="ovseno" from="ovstveno" />
+    <Word to="Ovseno" from="Ovstveno" />
+    <Word to="promešate" from="promesate" />
+    <Word to="Promešate" from="Promesate" />
+    <Word to="koru" from="korn" />
+    <Word to="Koru" from="Korn" />
+    <Word to="Pomoranđu" from="Pomorandžu" />
+    <Word to="proceđeno" from="prociđeno" />
+    <Word to="Proceđeno" from="Prociđeno" />
+    <Word to="pomorandžu" from="pomoranđu" />
+    <Word to="Etkerov" from="Etkoran" />
+    <Word to="ovseno" from="oseno" />
+    <Word to="Ovseno" from="Oseno" />
+    <Word to="ohladiti" from="ukladiti" />
+    <Word to="Ohladiti" from="Ukladiti" />
+      <Word to="Primetićete" from="Primetit ćete" />
+    <Word to="upljučicu" from="uključicu" />
+    <Word to="Upljučicu" from="Uključicu" />
 </WholeWords>
   <PartialLines>
     <LinePart to="napraviću" from="napravit ću" />
@@ -6475,19 +6504,19 @@
     <LinePart to="stvoriće" from="stvorit će" />
     <LinePart to="dobićemo" from="dobit ćemo" />
     <LinePart to="uz pomoć" from="s pomoć" />
-    <LinePart from="pravu gaonika" to="pravougaonika" />
-    <LinePart from="treba će" to="trebaće" />
-    <LinePart from="došta mekano" to="dosta mekano" />
-    <LinePart from="se zaleti" to="se zalepi" />
-    <LinePart from="Ja sam." to="Jesam." />
-    <LinePart from="ove krajke" to="ovi okrajci" />
-    <LinePart from="Sad će" to="Sad ćemo da" />
-    <LinePart from="ja misliti" to="ja mislim" />
-    <LinePart from="Nastaja će" to="Stajaće" />
-    <LinePart from="Mazat ću" to="Mazaću" />
-    <LinePart from="a tamo toliko" to="taman toliko" />
-    <LinePart from="sad se mi je" to="sasvim je" />
-    <LinePart from="bine to" to="birajte" />
+    <LinePart to="pravougaonika" from="pravu gaonika" />
+    <LinePart to="trebaće" from="treba će" />
+    <LinePart to="dosta mekano" from="došta mekano" />
+    <LinePart to="se zalepi" from="se zaleti" />
+    <LinePart to="Jesam." from="Ja sam." />
+    <LinePart to="ovi okrajci" from="ove krajke" />
+    <LinePart to="Sad ćemo da" from="Sad će" />
+    <LinePart to="ja mislim" from="ja misliti" />
+    <LinePart to="Stajaće" from="Nastaja će" />
+    <LinePart to="Mazaću" from="Mazat ću" />
+    <LinePart to="taman toliko" from="a tamo toliko" />
+    <LinePart to="sasvim je" from="sad se mi je" />
+    <LinePart to="birajte" from="bine to" />
     <LinePart to="bela riba" from="bijela riba" />
     <LinePart to="beli luk" from="bijeli luk" />
     <LinePart to="beli sir" from="bijeli sir" />
@@ -6516,12 +6545,12 @@
     <LinePart to="smejemo se" from="smijemo se" />
     <LinePart to="smeješ se" from="smiješ se" />
     <LinePart to="smeju se" from="smiju se" />
-    <LinePart from="aktivirat će" to="aktiviraće" />
-    <LinePart from="Imat ćete" to="Imaćete" />
-    <LinePart from="da zlačenja" to="razvlačenja" />
+    <LinePart to="aktiviraće" from="aktivirat će" />
+    <LinePart to="Imaćete" from="Imat ćete" />
+    <LinePart to="razvlačenja" from="da zlačenja" />
     <LinePart to="decilitar ulja" from="deci ulja" />
-    <LinePart from="poslužit će" to="poslužiće" />
-    <LinePart from="zavisit će" to="zavisiće" />
+    <LinePart to="poslužiće" from="poslužit će" />
+    <LinePart to="zavisiće" from="zavisit će" />
     <LinePart to="pravićemo" from="pravit cemo" />
     <LinePart to="koristićemo" from="koristit cemo" />
     <LinePart to="sipaćemo" from="sipat cemo" />
@@ -6642,126 +6671,6 @@
     <LinePart to="Zavisićemo" from="Zavisit cemo" />
     <LinePart to="zavisićete" from="zavisit cete" />
     <LinePart to="Zavisićete" from="Zavisit cete" />
-    <LinePart to="aktiviraĆu" from="aktivirat Ću" />
-    <LinePart to="AktiviraĆu" from="Aktivirat Ću" />
-    <LinePart to="aktiviraĆeš" from="aktivirat Ćeš" />
-    <LinePart to="AktiviraĆeš" from="Aktivirat Ćeš" />
-    <LinePart to="aktiviraĆe" from="aktivirat Će" />
-    <LinePart to="AktiviraĆe" from="Aktivirat Će" />
-    <LinePart to="aktiviraĆemo" from="aktivirat Ćemo" />
-    <LinePart to="AktiviraĆemo" from="Aktivirat Ćemo" />
-    <LinePart to="aktiviraĆete" from="aktivirat Ćete" />
-    <LinePart to="AktiviraĆete" from="Aktivirat Ćete" />
-    <LinePart to="dobiĆu" from="dobit Ću" />
-    <LinePart to="DobiĆu" from="Dobit Ću" />
-    <LinePart to="dobiĆeš" from="dobit Ćeš" />
-    <LinePart to="DobiĆeš" from="Dobit Ćeš" />
-    <LinePart to="dobiĆe" from="dobit Će" />
-    <LinePart to="DobiĆe" from="Dobit Će" />
-    <LinePart to="dobiĆemo" from="dobit Ćemo" />
-    <LinePart to="DobiĆemo" from="Dobit Ćemo" />
-    <LinePart to="dobiĆete" from="dobit Ćete" />
-    <LinePart to="DobiĆete" from="Dobit Ćete" />
-    <LinePart to="imaĆu" from="imat Ću" />
-    <LinePart to="ImaĆu" from="Imat Ću" />
-    <LinePart to="imaĆeš" from="imat Ćeš" />
-    <LinePart to="ImaĆeš" from="Imat Ćeš" />
-    <LinePart to="imaĆe" from="imat Će" />
-    <LinePart to="ImaĆe" from="Imat Će" />
-    <LinePart to="imaĆemo" from="imat Ćemo" />
-    <LinePart to="ImaĆemo" from="Imat Ćemo" />
-    <LinePart to="imaĆete" from="imat Ćete" />
-    <LinePart to="ImaĆete" from="Imat Ćete" />
-    <LinePart to="koristiĆu" from="koristit Ću" />
-    <LinePart to="KoristiĆu" from="Koristit Ću" />
-    <LinePart to="koristiĆeš" from="koristit Ćeš" />
-    <LinePart to="KoristiĆeš" from="Koristit Ćeš" />
-    <LinePart to="koristiĆe" from="koristit Će" />
-    <LinePart to="KoristiĆe" from="Koristit Će" />
-    <LinePart to="koristiĆemo" from="koristit Ćemo" />
-    <LinePart to="KoristiĆemo" from="Koristit Ćemo" />
-    <LinePart to="koristiĆete" from="koristit Ćete" />
-    <LinePart to="KoristiĆete" from="Koristit Ćete" />
-    <LinePart to="moraĆu" from="morat Ću" />
-    <LinePart to="MoraĆu" from="Morat Ću" />
-    <LinePart to="moraĆeš" from="morat Ćeš" />
-    <LinePart to="MoraĆeš" from="Morat Ćeš" />
-    <LinePart to="moraĆe" from="morat Će" />
-    <LinePart to="MoraĆe" from="Morat Će" />
-    <LinePart to="moraĆemo" from="morat Ćemo" />
-    <LinePart to="MoraĆemo" from="Morat Ćemo" />
-    <LinePart to="moraĆete" from="morat Ćete" />
-    <LinePart to="MoraĆete" from="Morat Ćete" />
-    <LinePart to="oblikovaĆu" from="oblikovat Ću" />
-    <LinePart to="OblikovaĆu" from="Oblikovat Ću" />
-    <LinePart to="oblikovaĆeš" from="oblikovat Ćeš" />
-    <LinePart to="OblikovaĆeš" from="Oblikovat Ćeš" />
-    <LinePart to="oblikovaĆe" from="oblikovat Će" />
-    <LinePart to="OblikovaĆe" from="Oblikovat Će" />
-    <LinePart to="oblikovaĆemo" from="oblikovat Ćemo" />
-    <LinePart to="OblikovaĆemo" from="Oblikovat Ćemo" />
-    <LinePart to="oblikovaĆete" from="oblikovat Ćete" />
-    <LinePart to="OblikovaĆete" from="Oblikovat Ćete" />
-    <LinePart to="posluŽiĆu" from="posluŽit Ću" />
-    <LinePart to="PosluŽiĆu" from="PosluŽit Ću" />
-    <LinePart to="posluŽiĆeš" from="posluŽit Ćeš" />
-    <LinePart to="PosluŽiĆeš" from="PosluŽit Ćeš" />
-    <LinePart to="posluŽiĆe" from="posluŽit Će" />
-    <LinePart to="PosluŽiĆe" from="PosluŽit Će" />
-    <LinePart to="posluŽiĆemo" from="posluŽit Ćemo" />
-    <LinePart to="PosluŽiĆemo" from="PosluŽit Ćemo" />
-    <LinePart to="posluŽiĆete" from="posluŽit Ćete" />
-    <LinePart to="PosluŽiĆete" from="PosluŽit Ćete" />
-    <LinePart to="praviĆu" from="pravit Ću" />
-    <LinePart to="PraviĆu" from="Pravit Ću" />
-    <LinePart to="praviĆeš" from="pravit Ćeš" />
-    <LinePart to="PraviĆeš" from="Pravit Ćeš" />
-    <LinePart to="praviĆe" from="pravit Će" />
-    <LinePart to="PraviĆe" from="Pravit Će" />
-    <LinePart to="praviĆemo" from="pravit Ćemo" />
-    <LinePart to="PraviĆemo" from="Pravit Ćemo" />
-    <LinePart to="praviĆete" from="pravit Ćete" />
-    <LinePart to="PraviĆete" from="Pravit Ćete" />
-    <LinePart to="primetiĆu" from="primetit Ću" />
-    <LinePart to="PrimetiĆu" from="Primetit Ću" />
-    <LinePart to="primetiĆeš" from="primetit Ćeš" />
-    <LinePart to="PrimetiĆeš" from="Primetit Ćeš" />
-    <LinePart to="primetiĆe" from="primetit Će" />
-    <LinePart to="PrimetiĆe" from="Primetit Će" />
-    <LinePart to="primetiĆemo" from="primetit Ćemo" />
-    <LinePart to="PrimetiĆemo" from="Primetit Ćemo" />
-    <LinePart to="primetiĆete" from="primetit Ćete" />
-    <LinePart to="PrimetiĆete" from="Primetit Ćete" />
-    <LinePart to="sipaĆu" from="sipat Ću" />
-    <LinePart to="SipaĆu" from="Sipat Ću" />
-    <LinePart to="sipaĆeš" from="sipat Ćeš" />
-    <LinePart to="SipaĆeš" from="Sipat Ćeš" />
-    <LinePart to="sipaĆe" from="sipat Će" />
-    <LinePart to="SipaĆe" from="Sipat Će" />
-    <LinePart to="sipaĆemo" from="sipat Ćemo" />
-    <LinePart to="SipaĆemo" from="Sipat Ćemo" />
-    <LinePart to="sipaĆete" from="sipat Ćete" />
-    <LinePart to="SipaĆete" from="Sipat Ćete" />
-    <LinePart to="ukljuČiĆu" from="ukljuČit Ću" />
-    <LinePart to="UkljuČiĆu" from="UkljuČit Ću" />
-    <LinePart to="ukljuČiĆeš" from="ukljuČit Ćeš" />
-    <LinePart to="UkljuČiĆeš" from="UkljuČit Ćeš" />
-    <LinePart to="ukljuČiĆe" from="ukljuČit Će" />
-    <LinePart to="UkljuČiĆe" from="UkljuČit Će" />
-    <LinePart to="ukljuČiĆemo" from="ukljuČit Ćemo" />
-    <LinePart to="UkljuČiĆemo" from="UkljuČit Ćemo" />
-    <LinePart to="ukljuČiĆete" from="ukljuČit Ćete" />
-    <LinePart to="UkljuČiĆete" from="UkljuČit Ćete" />
-    <LinePart to="zavisiĆu" from="zavisit Ću" />
-    <LinePart to="ZavisiĆu" from="Zavisit Ću" />
-    <LinePart to="zavisiĆeš" from="zavisit Ćeš" />
-    <LinePart to="ZavisiĆeš" from="Zavisit Ćeš" />
-    <LinePart to="zavisiĆe" from="zavisit Će" />
-    <LinePart to="ZavisiĆe" from="Zavisit Će" />
-    <LinePart to="zavisiĆemo" from="zavisit Ćemo" />
-    <LinePart to="ZavisiĆemo" from="Zavisit Ćemo" />
-    <LinePart to="zavisiĆete" from="zavisit Ćete" />
-    <LinePart to="ZavisiĆete" from="Zavisit Ćete" />
     <LinePart to="Taj deo vam" from="Taj delo" />
     <LinePart to="taj deo vam" from="taj delo" />
     <LinePart to="uključim rernu" from="uključim jednu" />
@@ -6775,7 +6684,7 @@
     <LinePart to="ubuduće" from="u buduće" />
     <LinePart to="Ubuduće" from="U buduće" />
     <LinePart to="Ostaviću" from="Ostavit ću" />
-    <LinePart from="te kada" to="tek kada" />
+    <LinePart to="tek kada" from="te kada" />
     <LinePart to="odbija saradnju" from="odbija sa radnjom" />
     <LinePart to="Odbija saradnju" from="Odbija sa radnjom" />
     <LinePart to="je do mleka" from="je da mleka" />
@@ -6800,7 +6709,7 @@
     <LinePart to="Biće" from="Bit će" />
     <LinePart to="Pizza nadev" from="Pizzanadev" />
     <LinePart to="pizza nadev" from="pizzanadev" />
-    <LinePart from="dodat će" to="dodaće" />
+    <LinePart to="dodaće" from="dodat će" />
     <LinePart to="maslaca što" from="maslo sa što" />
     <LinePart to="ne ume" from="neume" />
     <LinePart to="Ne ume" from="Neume" />
@@ -6878,12 +6787,110 @@
     <LinePart to="Praznici nam stižu" from="Praznicino stišu" />
     <LinePart to="i njega ću samleti" from="i neka ću samleti" />
     <LinePart to="I njega ću samleti" from="I neka ću samleti" />
-      <LinePart to="ali nema veze" from="ali ima veze" />
+    <LinePart to="ali nema veze" from="ali ima veze" />
     <LinePart to="Ali nema veze" from="Ali ima veze" />
     <LinePart to="ali nema veze" from="ali ima vez" />
     <LinePart to="Ali nema veze" from="Ali ima vez" />
     <LinePart to="u onaj kamion" from="u naj kamion" />
     <LinePart to="U onaj kamion" from="U naj kamion" />
+    <LinePart to="Držaću" from="Držat ću" />
+    <LinePart to="videćemo" from="vidjet ćemo" />
+    <LinePart to="praziluka" from="prazi luka" />
+    <LinePart to="praziluk" from="prazi luk" />
+    <LinePart to="prazilukom" from="prazi lukom" />
+      <LinePart to="Aktiviraću" from="Aktivirat ću" />
+    <LinePart to="aktiviraćeš" from="aktivirat ćeš" />
+    <LinePart to="Aktiviraćeš" from="Aktivirat ćeš" />
+    <LinePart to="Aktiviraće" from="Aktivirat će" />
+    <LinePart to="aktiviraćemo" from="aktivirat ćemo" />
+    <LinePart to="Aktiviraćemo" from="Aktivirat ćemo" />
+    <LinePart to="aktiviraćete" from="aktivirat ćete" />
+    <LinePart to="Aktiviraćete" from="Aktivirat ćete" />
+    <LinePart to="dobiću" from="dobit ću" />
+    <LinePart to="Dobiću" from="Dobit ću" />
+    <LinePart to="dobićeš" from="dobit ćeš" />
+    <LinePart to="Dobićeš" from="Dobit ćeš" />
+    <LinePart to="dobiće" from="dobit će" />
+    <LinePart to="Dobiće" from="Dobit će" />
+    <LinePart to="Dobićemo" from="Dobit ćemo" />
+    <LinePart to="imaću" from="imat ću" />
+    <LinePart to="Imaću" from="Imat ću" />
+    <LinePart to="imaćeš" from="imat ćeš" />
+    <LinePart to="Imaćeš" from="Imat ćeš" />
+    <LinePart to="imaće" from="imat će" />
+    <LinePart to="Imaće" from="Imat će" />
+    <LinePart to="imaćete" from="imat ćete" />
+    <LinePart to="Koristiću" from="Koristit ću" />
+    <LinePart to="koristićeš" from="koristit ćeš" />
+    <LinePart to="Koristićeš" from="Koristit ćeš" />
+    <LinePart to="koristiće" from="koristit će" />
+    <LinePart to="Koristiće" from="Koristit će" />
+    <LinePart to="Koristićemo" from="Koristit ćemo" />
+    <LinePart to="koristićete" from="koristit ćete" />
+    <LinePart to="Koristićete" from="Koristit ćete" />
+    <LinePart to="moraću" from="morat ću" />
+    <LinePart to="Moraću" from="Morat ću" />
+    <LinePart to="moraćeš" from="morat ćeš" />
+    <LinePart to="Moraćeš" from="Morat ćeš" />
+    <LinePart to="moraće" from="morat će" />
+    <LinePart to="Moraće" from="Morat će" />
+    <LinePart to="moraćemo" from="morat ćemo" />
+    <LinePart to="Moraćemo" from="Morat ćemo" />
+    <LinePart to="Moraćete" from="Morat ćete" />
+    <LinePart to="Oblikovaću" from="Oblikovat ću" />
+    <LinePart to="oblikovaćeš" from="oblikovat ćeš" />
+    <LinePart to="Oblikovaćeš" from="Oblikovat ćeš" />
+    <LinePart to="oblikovaće" from="oblikovat će" />
+    <LinePart to="Oblikovaće" from="Oblikovat će" />
+    <LinePart to="Oblikovaćemo" from="Oblikovat ćemo" />
+    <LinePart to="oblikovaćete" from="oblikovat ćete" />
+    <LinePart to="Oblikovaćete" from="Oblikovat ćete" />
+    <LinePart to="praviću" from="pravit ću" />
+    <LinePart to="pravićeš" from="pravit ćeš" />
+    <LinePart to="Pravićeš" from="Pravit ćeš" />
+    <LinePart to="praviće" from="pravit će" />
+    <LinePart to="Praviće" from="Pravit će" />
+    <LinePart to="pravićete" from="pravit ćete" />
+    <LinePart to="Pravićete" from="Pravit ćete" />
+    <LinePart to="Primetiću" from="Primetit ću" />
+    <LinePart to="Primetićeš" from="Primetit ćeš" />
+    <LinePart to="Primetiće" from="Primetit će" />
+    <LinePart to="Primetićemo" from="Primetit ćemo" />
+    <LinePart to="sipaću" from="sipat ću" />
+    <LinePart to="sipaćeš" from="sipat ćeš" />
+    <LinePart to="Sipaćeš" from="Sipat ćeš" />
+    <LinePart to="sipaće" from="sipat će" />
+    <LinePart to="Sipaće" from="Sipat će" />
+    <LinePart to="sipaćete" from="sipat ćete" />
+    <LinePart to="Sipaćete" from="Sipat ćete" />
+    <LinePart to="zavisiću" from="zavisit ću" />
+    <LinePart to="Zavisiću" from="Zavisit ću" />
+    <LinePart to="zavisićeš" from="zavisit ćeš" />
+    <LinePart to="Zavisićeš" from="Zavisit ćeš" />
+    <LinePart to="Zavisiće" from="Zavisit će" />
+    <LinePart to="zavisićemo" from="zavisit ćemo" />
+    <LinePart to="Zavisićemo" from="Zavisit ćemo" />
+    <LinePart to="zavisićete" from="zavisit ćete" />
+    <LinePart to="Zavisićete" from="Zavisit ćete" />
+    <LinePart to="poslušiću" from="poslušit ću" />
+    <LinePart to="Poslušiću" from="Poslušit ću" />
+    <LinePart to="poslušićeš" from="poslušit ćeš" />
+    <LinePart to="Poslušićeš" from="Poslušit ćeš" />
+    <LinePart to="poslušiće" from="poslušit će" />
+    <LinePart to="Poslušiće" from="Poslušit će" />
+    <LinePart to="poslušićemo" from="poslušit ćemo" />
+    <LinePart to="Poslušićemo" from="Poslušit ćemo" />
+    <LinePart to="poslušićete" from="poslušit ćete" />
+    <LinePart to="Poslušićete" from="Poslušit ćete" />
+    <LinePart to="Uključiću" from="Uključit ću" />
+    <LinePart to="uključićeš" from="uključit ćeš" />
+    <LinePart to="Uključićeš" from="Uključit ćeš" />
+    <LinePart to="uključiće" from="uključit će" />
+    <LinePart to="Uključiće" from="Uključit će" />
+    <LinePart to="uključićemo" from="uključit ćemo" />
+    <LinePart to="Uključićemo" from="Uključit ćemo" />
+    <LinePart to="uključićete" from="uključit ćete" />
+    <LinePart to="Uključićete" from="Uključit ćete" />
 </PartialLines>
   <BeginLines />
   <EndLines />
