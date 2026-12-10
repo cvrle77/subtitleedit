@@ -47,6 +47,13 @@ public static class OcrFixListWriter
         var nl = text.Contains("\r\n") ? "\r\n" : "\n";
         var added = 0;
 
+        // A phrase ("primetit ćete") is not a word: whole-word rules never match it, so it belongs to
+        // PartialLines. Retyping the same pair in the app's own word list worked because that keeps
+        // it in the partial section.
+        var isPhrase = findText.Any(char.IsWhiteSpace);
+        var closingTag = isPhrase ? "</PartialLines>" : "</WholeWords>";
+        var element = isPhrase ? "LinePart" : "Word";
+
         foreach (var (wordFind, wordReplace) in Pairs(findText, replaceText))
         {
             if (text.Contains($"from=\"{wordFind}\"", StringComparison.Ordinal))
@@ -54,13 +61,13 @@ public static class OcrFixListWriter
                 continue;
             }
 
-            var at = text.IndexOf("</WholeWords>", StringComparison.Ordinal);
+            var at = text.IndexOf(closingTag, StringComparison.Ordinal);
             if (at < 0)
             {
-                return "The list has no <WholeWords> section.";
+                return $"The list has no {closingTag} section.";
             }
 
-            text = text.Insert(at, $"    <Word to=\"{wordReplace}\" from=\"{wordFind}\" />{nl}");
+            text = text.Insert(at, $"    <{element} to=\"{wordReplace}\" from=\"{wordFind}\" />{nl}");
             added++;
         }
 
