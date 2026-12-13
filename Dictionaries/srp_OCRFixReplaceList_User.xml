@@ -6916,6 +6916,8 @@
     <LinePart to="Videćemo" from="Vidjet će mog" />
     <LinePart to="grama" from="gr." />
     <LinePart to="Grama" from="Gr." />
+    <LinePart to="grama" from="grama." />
+    <LinePart to="Grama" from="Grama." />
 </PartialLines>
   <BeginLines />
   <EndLines />
