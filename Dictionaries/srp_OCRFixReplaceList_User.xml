@@ -2413,7 +2413,6 @@
     <Word to="želeti" from="zeljeti" />
     <Word to="odstajalo" from="ostajalo" />
     <Word to="rastopio" from="dostopio" />
-    <Word to="grama" from="grama." />
     <Word to="brašno" from="brašnu" />
     <Word to="zagrejte" from="zagrajte" />
     <Word to="Prijatno!" from="Prijetno" />
@@ -6915,6 +6914,8 @@
       <LinePart to="Primetićete" from="Primetit ćete" />
     <LinePart to="videćemo" from="vidjet će mog" />
     <LinePart to="Videćemo" from="Vidjet će mog" />
+    <LinePart to="grama" from="gr." />
+    <LinePart to="Grama" from="Gr." />
 </PartialLines>
   <BeginLines />
   <EndLines />
